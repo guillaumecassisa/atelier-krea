@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { LiveScene } from "@/components/live-scene";
 import { demoOnSite } from "@/lib/demo-data";
 import { formatEur } from "@/lib/pricing";
 
@@ -23,18 +22,17 @@ export default function Home() {
   const items = demoOnSite[0].items;
   return (
     <>
-      <section className="wrap grid items-center gap-8 pb-16 pt-10 md:grid-cols-[1fr_1.15fr] md:pt-16">
-        <div>
-          <h1 className="text-[clamp(46px,6.6vw,88px)] font-normal">Chaque événement mérite sa création.</h1>
-          <p className="mt-6 max-w-[42ch] text-lg text-muted">
+      <section className="wrap pb-20 pt-14 md:pt-24">
+        <h1 className="max-w-[14ch] text-[clamp(52px,8.4vw,120px)] font-normal leading-[0.98]">Chaque événement mérite sa création.</h1>
+        <div className="mt-10 grid gap-8 md:grid-cols-[1fr_auto] md:items-end">
+          <p className="max-w-[48ch] text-lg text-muted">
             L&apos;atelier vient à votre mariage ou à votre fête avec sa machine, et grave sur place un souvenir au prénom de chaque invité.
           </p>
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className="flex flex-wrap gap-3">
             <Link href="/reserver" className="btn btn-f">Voir les dates libres</Link>
             <Link href="/gravure-en-direct" className="btn">Estimer ma prestation</Link>
           </div>
         </div>
-        <LiveScene />
       </section>
 
       <section className="border-y border-anthracite py-20">
