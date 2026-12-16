@@ -9,7 +9,6 @@ const PAGES: Record<string, { title: string; text: string; legal?: boolean }> = 
   designs: { title: "Nos designs", text: "Minimaliste, chic, romantique, bohème, champêtre, floral, art déco, monogramme, calligraphie : choisissez un style et appliquez-le à l'objet gravé en direct comme à toute votre décoration." },
   "sur-mesure": { title: "Création sur mesure", text: "Envoyez vos inspirations, votre logo ou un dessin : l'atelier crée un design original, vous commentez chaque version et validez le bon à tirer avant toute gravure." },
   realisations: { title: "Nos réalisations", text: "Le portfolio présentera uniquement des réalisations dont les photos ont été autorisées par les clients." },
-  devis: { title: "Préparer mon devis", text: "Le devis réunira la gravure en direct et les objets du catalogue, calculé et vérifié par le serveur, téléchargeable en PDF et payable en ligne." },
   "a-propos": { title: "À propos", text: "L'Atelier Kréa grave des souvenirs personnalisés, en direct pendant vos événements comme à l'atelier." },
   "espace-client": { title: "Mon espace client", text: "Votre événement, votre date, vos designs à valider, vos devis, paiements, factures, messages et le suivi de votre prestation, avec le compte à rebours jusqu'au jour J. Accès partagé avec votre partenaire." },
   "mentions-legales": { title: "Mentions légales", text: "", legal: true },

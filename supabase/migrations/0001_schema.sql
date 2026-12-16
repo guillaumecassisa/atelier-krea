@@ -25,7 +25,7 @@ create table settings (
   company_name text not null default 'L''Atelier Kréa',
   legal_info jsonb not null default '{}',          -- SIRET, adresse, TVA intracom… à renseigner
   contact jsonb not null default '{}',             -- email, téléphone, WhatsApp, Instagram, Facebook
-  vat_rate_bp integer not null default 2000,       -- 20,00 % en points de base
+  vat_rate_bp integer not null default 0,          -- micro-entreprise : 0 (TVA non applicable, art. 293 B du CGI)
   deposit_mode text not null default 'percent' check (deposit_mode in ('percent','fixed')),
   deposit_value integer not null default 3000,     -- 30 % (bp) ou montant fixe (centimes)
   hold_minutes integer not null default 30,        -- durée de la pré-réservation pendant le paiement
@@ -371,3 +371,13 @@ begin
   return true;
 end $$;
 revoke execute on function confirm_booking(uuid) from public, anon, authenticated;
+
+-- Grilles de prix unitaires par quantité, seuil de devis, gravure sur site et zones de gravure des photos
+alter table products add column on_site boolean not null default false;
+alter table products add column quote_from_quantity integer;
+alter table products add column personalization jsonb not null default '{"text": true, "textMax": 24, "logo": true}';
+alter table product_images add column engrave_zone jsonb;  -- {x,y,w,h,rotate,ink} en % de l'image
+create table product_unit_tiers (id uuid primary key default gen_random_uuid(), product_id uuid references products on delete cascade, min_quantity integer not null, unit_cents integer not null);
+alter table product_unit_tiers enable row level security;
+create policy "lecture publique" on product_unit_tiers for select using (true);
+create policy "admin écrit" on product_unit_tiers for all using (is_admin()) with check (is_admin());

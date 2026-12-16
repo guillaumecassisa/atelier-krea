@@ -76,3 +76,23 @@ describe("disponibilités", () => {
     expect(dayStatus({ day: "2027-06-12", capacity: 10, used: 8, pending: 0 }, { today, minLeadDays: 14 })).toBe("limitee");
   });
 });
+
+describe("grille de prix unitaires", () => {
+  const deca: ProductPricing = {
+    id: "deca", name: "Décapsuleur cuir", basePriceCents: 550, priceIsFinal: true, minQuantity: 1, workloadUnits: 1,
+    sizes: [], materials: [], finishes: [], tiers: [],
+    unitTiers: [{ minQuantity: 10, unitCents: 500 }, { minQuantity: 30, unitCents: 450 }], quoteFromQuantity: 50,
+  };
+  const net = { vatRateBp: 0, depositMode: "percent" as const, depositValue: 3000, designFeeCents: 0 };
+  const run = (q: number) => priceQuote(new Map([["deca", deca]]), net, { lines: [{ productId: "deca", quantity: q }] });
+  it("applique le bon palier et aucune TVA", () => {
+    expect(run(9).lines[0].unitHtCents).toBe(550);
+    expect(run(10).lines[0].unitHtCents).toBe(500);
+    expect(run(30).totalTtcCents).toBe(13500);
+    expect(run(30).vatCents).toBe(0);
+  });
+  it("passe sur devis à partir de 50", () => {
+    expect(run(49).needsCustomPricing).toBe(false);
+    expect(run(50).needsCustomPricing).toBe(true);
+  });
+});

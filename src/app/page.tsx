@@ -53,14 +53,14 @@ export default function Home() {
         <div className="wrap grid gap-12 md:grid-cols-[1fr_2fr]">
           <div>
             <h2 className="text-[clamp(32px,4.4vw,48px)]">Ce que vos invités emportent</h2>
-            <p className="mt-3 text-muted">Prix par objet gravé, hors forfait de présence. <span className="demo-tag">Prix de démonstration</span></p>
+            <p className="mt-3 text-muted">Prix par objet gravé, hors forfait de présence de l&apos;atelier.</p>
           </div>
           <ul>
             {items.map((it) => (
               <li key={it.id} className="flex items-baseline gap-4 border-b border-anthracite py-4">
-                <span className="font-serif text-[28px]">{it.name}</span>
+                <Link href={`/catalogue/${it.id}`} className="font-serif text-[28px] hover:text-neon">{it.name}</Link>
                 <span className="flex-1 border-b border-dotted border-gris" aria-hidden />
-                <span className="tabular-nums text-muted">{formatEur(it.unitCents)} HT</span>
+                <span className="tabular-nums text-muted">dès {formatEur(it.unitCents)}</span>
               </li>
             ))}
           </ul>

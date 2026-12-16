@@ -15,6 +15,10 @@ export type ProductPricing = {
   materials: { id: string; name: string; surchargeBp: number }[];
   finishes: { id: string; label: string; surchargeCents: number }[];
   tiers: { minQuantity: number; discountBp: number }[];
+  /** Grille de prix unitaires par quantité (prioritaire sur les remises en %). */
+  unitTiers?: { minQuantity: number; unitCents: number }[];
+  /** À partir de cette quantité, le prix est fixé sur devis. */
+  quoteFromQuantity?: number;
 };
 
 export type LineInput = {
@@ -106,6 +110,7 @@ export type PricedLine = {
   discountBp: number;
   totalHtCents: number;
   workloadUnits: number;
+  onQuote: boolean;
   options: Omit<LineInput, "productId" | "quantity">;
 };
 
@@ -145,9 +150,10 @@ export function priceLine(product: ProductPricing, input: LineInput): PricedLine
   const material = pick(product.materials, input.materialId, "Matière");
   const finish = pick(product.finishes, input.finishId, "Finition");
 
-  const sized = product.basePriceCents + (size?.surchargeCents ?? 0);
+  const tierUnit = [...(product.unitTiers ?? [])].sort((a, b) => b.minQuantity - a.minQuantity).find((t) => input.quantity >= t.minQuantity);
+  const sized = (tierUnit?.unitCents ?? product.basePriceCents) + (size?.surchargeCents ?? 0);
   const unit = sized + pct(sized, material?.surchargeBp ?? 0) + (finish?.surchargeCents ?? 0);
-  const tier = [...product.tiers].sort((a, b) => b.minQuantity - a.minQuantity).find((t) => input.quantity >= t.minQuantity);
+  const tier = tierUnit ? undefined : [...product.tiers].sort((a, b) => b.minQuantity - a.minQuantity).find((t) => input.quantity >= t.minQuantity);
   const discountBp = tier?.discountBp ?? 0;
   const gross = unit * input.quantity;
 
@@ -160,6 +166,7 @@ export function priceLine(product: ProductPricing, input: LineInput): PricedLine
     discountBp,
     totalHtCents: gross - pct(gross, discountBp),
     workloadUnits: product.workloadUnits * Math.ceil(input.quantity / Math.max(1, product.minQuantity)),
+    onQuote: !!product.quoteFromQuantity && input.quantity >= product.quoteFromQuantity,
     options: { sizeId: input.sizeId, materialId: input.materialId, finishId: input.finishId, personalization: input.personalization },
   };
 }
@@ -173,7 +180,9 @@ export function priceQuote(catalog: Map<string, ProductPricing>, settings: Prici
     const p = catalog.get(l.productId);
     if (!p) throw new PricingError("Produit inconnu ou désactivé");
     if (!p.priceIsFinal) needsCustomPricing = true;
-    return priceLine(p, l);
+    const line = priceLine(p, l);
+    if (line.onQuote) needsCustomPricing = true;
+    return line;
   });
 
   const linesHt = lines.reduce((s, l) => s + l.totalHtCents, 0);
@@ -215,3 +224,6 @@ export function priceQuote(catalog: Map<string, ProductPricing>, settings: Prici
 
 export const formatEur = (cents: number) =>
   (cents / 100).toLocaleString("fr-FR", { style: "currency", currency: "EUR" });
+
+/** Mention obligatoire pour une micro-entreprise en franchise en base de TVA. */
+export const VAT_EXEMPT_MENTION = "TVA non applicable, art. 293 B du CGI";

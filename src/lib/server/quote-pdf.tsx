@@ -1,6 +1,6 @@
 import "server-only";
 import { Document, Page, StyleSheet, Text, View, renderToBuffer } from "@react-pdf/renderer";
-import { formatEur } from "../pricing";
+import { formatEur, VAT_EXEMPT_MENTION } from "../pricing";
 
 export type QuotePdfData = {
   number: string;
@@ -54,7 +54,7 @@ function QuoteDoc({ d }: { d: QuotePdfData }) {
             {d.client.venue && <Text style={s.muted}>{d.client.venue}</Text>}
           </View>
         </View>
-        <View style={s.th}><Text style={s.c1}>Désignation</Text><Text style={s.c2}>Qté</Text><Text style={s.c2}>P.U. HT</Text><Text style={s.c2}>Remise</Text><Text style={s.c2}>Total HT</Text></View>
+        <View style={s.th}><Text style={s.c1}>Désignation</Text><Text style={s.c2}>Qté</Text><Text style={s.c2}>{d.totals.vatRateBp ? "P.U. HT" : "P.U."}</Text><Text style={s.c2}>Remise</Text><Text style={s.c2}>{d.totals.vatRateBp ? "Total HT" : "Total"}</Text></View>
         {d.lines.map((l, i) => (
           <View style={s.row} key={i} wrap={false}>
             <Text style={s.c1}>{l.label}</Text><Text style={s.c2}>{l.quantity}</Text><Text style={s.c2}>{formatEur(l.unitHtCents)}</Text>
@@ -62,11 +62,12 @@ function QuoteDoc({ d }: { d: QuotePdfData }) {
           </View>
         ))}
         <View style={{ marginLeft: "auto", width: 220, marginTop: 14 }}>
-          <View style={s.tot}><Text>Total HT</Text><Text>{formatEur(d.totals.subtotalHt)}</Text></View>
-          <View style={s.tot}><Text>TVA {d.totals.vatRateBp / 100} %</Text><Text>{formatEur(d.totals.vat)}</Text></View>
-          <View style={[s.tot, { borderTopWidth: 1, marginTop: 4, paddingTop: 6 }]}><Text style={s.big}>Total TTC</Text><Text style={s.big}>{formatEur(d.totals.totalTtc)}</Text></View>
+          {d.totals.vatRateBp > 0 && <View style={s.tot}><Text>Total HT</Text><Text>{formatEur(d.totals.subtotalHt)}</Text></View>}
+          {d.totals.vatRateBp > 0 && <View style={s.tot}><Text>TVA {d.totals.vatRateBp / 100} %</Text><Text>{formatEur(d.totals.vat)}</Text></View>}
+          <View style={[s.tot, { borderTopWidth: 1, marginTop: 4, paddingTop: 6 }]}><Text style={s.big}>{d.totals.vatRateBp > 0 ? "Total TTC" : "Total"}</Text><Text style={s.big}>{formatEur(d.totals.totalTtc)}</Text></View>
           <View style={s.tot}><Text>Acompte demandé</Text><Text>{formatEur(d.totals.deposit)}</Text></View>
           <View style={s.tot}><Text>Solde restant</Text><Text>{formatEur(d.totals.balance)}</Text></View>
+          {d.totals.vatRateBp === 0 && <Text style={[s.muted, { marginTop: 6 }]}>{VAT_EXEMPT_MENTION}</Text>}
         </View>
         <View style={{ marginTop: 24 }}>
           <Text style={[s.h, { fontSize: 12 }]}>Conditions commerciales</Text>

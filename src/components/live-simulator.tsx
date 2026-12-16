@@ -1,7 +1,7 @@
 "use client";
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { formatEur, priceQuote, PricingError, type OnSiteService, type PricingSettings } from "@/lib/pricing";
+import { formatEur, priceQuote, PricingError, VAT_EXEMPT_MENTION, type OnSiteService, type PricingSettings } from "@/lib/pricing";
 
 type Props = { services: OnSiteService[]; settings: PricingSettings; demo: boolean };
 
@@ -33,7 +33,7 @@ export function LiveSimulator({ services, settings, demo }: Props) {
         <label className="sm:col-span-2">
           <span className="mb-1.5 block text-sm text-muted">Objet gravé pour chaque invité</span>
           <select className="field" value={itemId} onChange={(e) => setItemId(e.target.value)}>
-            {svc.items.map((i) => <option key={i.id} value={i.id}>{i.name}, {formatEur(i.unitCents)} HT</option>)}
+            {svc.items.map((i) => <option key={i.id} value={i.id}>{i.name}, {formatEur(i.unitCents)} pièce</option>)}
           </select>
         </label>
         <label>
@@ -61,10 +61,10 @@ export function LiveSimulator({ services, settings, demo }: Props) {
             {r.onSite!.extraHoursCents > 0 && row("Heures supplémentaires", r.onSite!.extraHoursCents)}
             {row(`${guests} objets gravés`, r.onSite!.itemsCents)}
             {row("Déplacement", r.onSite!.travelCents)}
-            {row("Total HT", r.subtotalHtCents)}
-            {row(`TVA ${settings.vatRateBp / 100} %`, r.vatCents)}
+            {settings.vatRateBp > 0 && row("Total HT", r.subtotalHtCents)}
+            {settings.vatRateBp > 0 && row(`TVA ${settings.vatRateBp / 100} %`, r.vatCents)}
             <div className="mt-2 flex items-baseline justify-between border-t border-gris pt-3">
-              <span className="text-muted">Total TTC</span>
+              <span className="text-muted">{settings.vatRateBp > 0 ? "Total TTC" : "Total"}</span>
               <span className="font-serif text-[40px]">{formatEur(r.totalTtcCents)}</span>
             </div>
             {row("Acompte à la réservation", r.depositCents)}
@@ -73,8 +73,8 @@ export function LiveSimulator({ services, settings, demo }: Props) {
         )}
         <Link href="/reserver" className="btn btn-f mt-5 w-full">Vérifier ma date</Link>
         <p className="mt-3 text-[13px] text-muted">
-          Estimation : le montant définitif est recalculé et vérifié par le serveur au moment du devis.
-          {demo && <> <span className="demo-tag">Tarifs de démonstration</span></>}
+          {settings.vatRateBp === 0 && <>{VAT_EXEMPT_MENTION}. </>}Estimation : le montant définitif est recalculé et vérifié par le serveur au moment du devis.
+          {demo && <> <span className="demo-tag">Forfait et déplacement de démonstration</span></>}
         </p>
       </div>
     </div>
