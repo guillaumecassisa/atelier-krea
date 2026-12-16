@@ -49,7 +49,7 @@ export default function Page() {
       <section className="wrap py-16">
         <h1 className="max-w-[18ch] text-[clamp(40px,5.6vw,72px)] font-normal">La gravure en direct, le souvenir que vos invités emportent.</h1>
         <p className="mt-4 max-w-[62ch] text-lg text-muted">
-          Pendant le cocktail ou la soirée, l&apos;atelier grave sous les yeux de vos invités un porte-clés, un dessous de verre ou un décapsuleur à leur prénom, avec le design de votre événement.
+          Pendant le cocktail ou la soirée, l&apos;atelier grave sous les yeux de vos invités un porte-clés en bois ou un décapsuleur en cuir à leur prénom, avec le design de votre événement.
         </p>
       </section>
       <section className="bg-anthracite py-16">
