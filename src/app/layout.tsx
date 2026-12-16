@@ -92,6 +92,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <div>
               <div className="font-serif text-[22px] text-white">L&apos;Atelier <em>Kréa</em></div>
               <p>Vos moments. Nos créations.</p>
+              <p className="mt-2 text-[13px]">Tous les prix sont nets. TVA non applicable, art. 293 B du CGI.</p>
             </div>
             <nav className="flex flex-col gap-2" aria-label="Plan du site">
               {MORE.map(([href, label]) => <Link key={href} href={href} className="hover:text-white">{label}</Link>)}

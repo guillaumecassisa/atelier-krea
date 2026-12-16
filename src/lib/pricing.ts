@@ -7,7 +7,7 @@
 export type ProductPricing = {
   id: string;
   name: string;
-  basePriceCents: number; // HT
+  basePriceCents: number; // prix net (TVA non applicable tant que vatRateBp = 0)
   priceIsFinal: boolean;
   minQuantity: number;
   workloadUnits: number;
@@ -41,7 +41,7 @@ export type PricingSettings = {
 export type OnSiteService = {
   id: string;
   name: string;
-  forfaitCents: number; // présence atelier + machine, HT
+  forfaitCents: number; // présence atelier + machine, prix net
   includedHours: number;
   extraHourCents: number;
   minGuests: number;

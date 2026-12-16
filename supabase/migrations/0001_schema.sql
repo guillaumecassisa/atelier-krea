@@ -61,7 +61,7 @@ create table products (
   id uuid primary key default gen_random_uuid(),
   slug text unique not null, name text not null,
   category_id uuid references categories, description text,
-  base_price_cents integer not null check (base_price_cents >= 0),  -- HT
+  base_price_cents integer not null check (base_price_cents >= 0),  -- prix net
   price_is_final boolean not null default false,   -- false = devis personnalisé obligatoire
   min_quantity integer not null default 1,
   lead_days integer not null default 14,
@@ -106,7 +106,7 @@ create table promo_codes (
 create table onsite_services (
   id uuid primary key default gen_random_uuid(),
   slug text unique not null, name text not null, description text,
-  forfait_cents integer not null,            -- présence + machine, HT
+  forfait_cents integer not null,            -- présence + machine, prix net
   included_hours numeric(4,1) not null default 3,
   extra_hour_cents integer not null default 0,
   min_guests integer not null default 1,
