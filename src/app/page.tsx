@@ -23,16 +23,16 @@ export default function Home() {
   const items = demoOnSite[0].items;
   return (
     <>
-      <section className="wrap grid grid-cols-[minmax(0,1fr)_42%] items-center gap-x-3 gap-y-6 pb-16 pt-10 md:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] md:gap-x-6 md:pb-20 md:pt-16">
-        <h1 className="col-start-1 row-start-1 max-w-[13ch] self-end text-[clamp(40px,6.6vw,96px)] font-normal leading-[0.98]">Chaque événement mérite sa création.</h1>
+      <section className="wrap grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-2 gap-y-6 pb-16 pt-10 md:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] md:gap-x-6 md:pb-20 md:pt-16">
+        <h1 className="col-start-1 row-start-1 max-w-[9ch] self-end md:max-w-[13ch] text-[clamp(40px,6.6vw,96px)] font-normal leading-[0.98]">Chaque événement mérite sa création.</h1>
         <Image
           src="/atelier-gravure-ligne.webp"
           alt="Dessin au trait d'un artisan réglant sa machine de gravure laser, avec des objets gravés posés sur la table"
           width={1029}
           height={893}
           priority
-          sizes="(min-width: 768px) 50vw, 42vw"
-          className="col-start-2 row-start-1 h-auto w-full self-center [filter:drop-shadow(0_0_2px_rgba(229,240,255,.55))_drop-shadow(0_0_10px_rgba(229,240,255,.22))] md:row-span-3 md:[filter:drop-shadow(0_0_3px_rgba(229,240,255,.55))_drop-shadow(0_0_14px_rgba(229,240,255,.22))]"
+          sizes="(min-width: 768px) 50vw, 60vw"
+          className="col-start-2 row-start-1 -mr-3 h-auto w-[calc(100%+0.75rem)] max-w-none self-center md:mr-0 md:w-full md:max-w-full [filter:drop-shadow(0_0_2px_rgba(229,240,255,.55))_drop-shadow(0_0_10px_rgba(229,240,255,.22))] md:row-span-3 md:[filter:drop-shadow(0_0_3px_rgba(229,240,255,.55))_drop-shadow(0_0_14px_rgba(229,240,255,.22))]"
         />
         <p className="col-span-2 max-w-[46ch] text-lg text-muted md:col-span-1 md:col-start-1 md:row-start-2 md:mt-2">
           Mariage, anniversaire, baptême, séminaire ou événement d&apos;entreprise : l&apos;atelier vient avec sa machine et grave sur place un objet personnalisé pour chacun de vos invités.
