@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { LandingView } from "@/components/landing-view";
+import { LANDINGS, findLanding } from "@/lib/seo/landings";
 
 /** Pages des lots suivants : contenu de cadrage en attendant leur développement. */
 const PAGES: Record<string, { title: string; text: string; legal?: boolean }> = {
-  mariages: { title: "Mariages", text: "Gravure en direct pendant votre cocktail, et décoration gravée assortie : bienvenue, plan de table, marque-places. L'espace « Mon mariage » regroupera vos produits, designs, listes d'invités, devis et paiements." },
-  evenements: { title: "Événements", text: "Anniversaires, baptêmes, naissances, baby showers, EVJF, événements d'entreprise, cérémonies privées et fêtes de fin d'année : chaque univers aura ses objets, ses designs et ses options." },
   designs: { title: "Nos designs", text: "Minimaliste, chic, romantique, bohème, champêtre, floral, art déco, monogramme, calligraphie : choisissez un style et appliquez-le à l'objet gravé en direct comme à toute votre décoration." },
   "sur-mesure": { title: "Création sur mesure", text: "Envoyez vos inspirations, votre logo ou un dessin : l'atelier crée un design original, vous commentez chaque version et validez le bon à tirer avant toute gravure." },
   realisations: { title: "Nos réalisations", text: "Le portfolio présentera uniquement des réalisations dont les photos ont été autorisées par les clients." },
@@ -23,16 +23,22 @@ const PAGES: Record<string, { title: string; text: string; legal?: boolean }> = 
 };
 
 export function generateStaticParams() {
-  return Object.keys(PAGES).map((page) => ({ page }));
+  return [...Object.keys(PAGES), ...LANDINGS.map((l) => l.slug)].map((page) => ({ page }));
 }
 
 export async function generateMetadata({ params }: PageProps<"/[page]">): Promise<Metadata> {
-  const p = PAGES[(await params).page];
+  const slug = (await params).page;
+  const l = findLanding(slug);
+  if (l) return { title: l.title, description: l.description, alternates: { canonical: `/${l.slug}` }, openGraph: { title: l.title, description: l.description } };
+  const p = PAGES[slug];
   return p ? { title: p.title, robots: p.legal ? { index: false } : undefined } : {};
 }
 
 export default async function Page({ params }: PageProps<"/[page]">) {
-  const p = PAGES[(await params).page];
+  const slug = (await params).page;
+  const l = findLanding(slug);
+  if (l) return <LandingView l={l} />;
+  const p = PAGES[slug];
   if (!p) notFound();
   return (
     <section className="wrap py-16">

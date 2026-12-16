@@ -23,7 +23,7 @@ describe("gravure sur site", () => {
     const r = priceOnSite(service, { serviceId: "live", hours: 4.2, guests: 120, itemId: "pc", distanceKm: 80 });
     expect(r.extraHoursCents).toBe(9000); // 1,5 h arrondie à la demi-heure
     expect(r.itemsCents).toBe(36000);
-    expect(r.travelCents).toBe(5000); // (80 − 30) × 2 × 0,50 €
+    expect(r.travelCents).toBe(5000); // (80 − 30) × 2 × 0,50 € sans forfait de base
     expect(r.totalHtCents).toBe(30000 + 9000 + 36000 + 5000);
   });
   it("refuse sous le minimum de convives", () => {

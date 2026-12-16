@@ -2,15 +2,17 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { LiveSimulator } from "@/components/live-simulator";
 import { loadPricingContext } from "@/lib/server/catalog";
+import { CityLinks } from "@/components/landing-view";
 
 export const metadata: Metadata = {
-  title: "Gravure laser en direct pour mariages et événements",
+  title: "Gravure laser en direct pour mariages et événements en Provence",
+  alternates: { canonical: "/gravure-en-direct" },
   description: "L'atelier s'installe sur le lieu de votre mariage ou événement et grave en direct un objet personnalisé pour chaque invité. Estimation instantanée et réservation en ligne.",
 };
 
 async function Simulator() {
   const ctx = await loadPricingContext();
-  return <LiveSimulator services={[...ctx.services.values()]} settings={ctx.settings} demo={ctx.demo} />;
+  return <LiveSimulator services={[...ctx.services.values()]} settings={ctx.settings} />;
 }
 
 export default function Page() {
@@ -38,6 +40,12 @@ export default function Page() {
         ].map(([t, d]) => (
           <div key={t}><h3 className="text-2xl">{t}</h3><p className="mt-2 text-muted">{d}</p></div>
         ))}
+      </section>
+      <section className="border-t border-anthracite py-12">
+        <div className="wrap">
+          <h2 className="mb-4 text-[clamp(28px,3.6vw,40px)]">Notre secteur</h2>
+          <CityLinks />
+        </div>
       </section>
     </>
   );

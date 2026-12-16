@@ -381,3 +381,4 @@ create table product_unit_tiers (id uuid primary key default gen_random_uuid(), 
 alter table product_unit_tiers enable row level security;
 create policy "lecture publique" on product_unit_tiers for select using (true);
 create policy "admin écrit" on product_unit_tiers for all using (is_admin()) with check (is_admin());
+alter table onsite_services add column travel_base_cents integer not null default 0;  -- forfait de déplacement minimum

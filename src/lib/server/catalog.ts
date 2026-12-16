@@ -54,7 +54,7 @@ export async function loadPricingContext(): Promise<PricingContext> {
       r.id,
       {
         id: r.id, name: r.name, forfaitCents: r.forfait_cents, includedHours: Number(r.included_hours),
-        extraHourCents: r.extra_hour_cents, minGuests: r.min_guests, freeKm: r.free_km, perKmCents: r.per_km_cents,
+        extraHourCents: r.extra_hour_cents, minGuests: r.min_guests, travelBaseCents: r.travel_base_cents, freeKm: r.free_km, perKmCents: r.per_km_cents,
         items: r.onsite_items.filter((i: any) => i.active).map((i: any) => ({ id: i.id, name: i.name, unitCents: i.unit_cents })),
       },
     ]),

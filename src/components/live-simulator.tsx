@@ -3,13 +3,13 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { formatEur, priceQuote, PricingError, VAT_EXEMPT_MENTION, type OnSiteService, type PricingSettings } from "@/lib/pricing";
 
-type Props = { services: OnSiteService[]; settings: PricingSettings; demo: boolean };
+type Props = { services: OnSiteService[]; settings: PricingSettings };
 
 /** Estimation instantanée de la prestation de gravure en direct. Le montant définitif est recalculé par le serveur. */
-export function LiveSimulator({ services, settings, demo }: Props) {
+export function LiveSimulator({ services, settings }: Props) {
   const svc = services[0];
   const [itemId, setItemId] = useState(svc?.items[0]?.id ?? "");
-  const [guests, setGuests] = useState(Math.max(svc?.minGuests ?? 1, 100));
+  const [guests, setGuests] = useState(Math.max(svc?.minGuests ?? 1, 80));
   const [hours, setHours] = useState(svc?.includedHours ?? 3);
   const [km, setKm] = useState(20);
 
@@ -49,7 +49,7 @@ export function LiveSimulator({ services, settings, demo }: Props) {
           <input className="field" type="number" min={0} value={km} onChange={(e) => setKm(+e.target.value || 0)} />
         </label>
         <p className="text-sm text-muted sm:col-span-2">
-          Forfait {svc.includedHours} h inclus, minimum {svc.minGuests} objets. Déplacement offert jusqu&apos;à {svc.freeKm} km.
+          Forfait {svc.includedHours} h de présence, puis {formatEur(svc.extraHourCents)} l&apos;heure. Déplacement {formatEur(svc.travelBaseCents ?? 0)} jusqu&apos;à {svc.freeKm} km, puis {formatEur(svc.perKmCents)} par km aller-retour.
         </p>
       </form>
       <div className="panel" aria-live="polite">
@@ -74,7 +74,6 @@ export function LiveSimulator({ services, settings, demo }: Props) {
         <Link href="/reserver" className="btn btn-f mt-5 w-full">Vérifier ma date</Link>
         <p className="mt-3 text-[13px] text-muted">
           {settings.vatRateBp === 0 && <>{VAT_EXEMPT_MENTION}. </>}Estimation : le montant définitif est recalculé et vérifié par le serveur au moment du devis.
-          {demo && <> <span className="demo-tag">Forfait et déplacement de démonstration</span></>}
         </p>
       </div>
     </div>

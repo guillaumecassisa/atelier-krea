@@ -45,6 +45,7 @@ export type OnSiteService = {
   includedHours: number;
   extraHourCents: number;
   minGuests: number;
+  travelBaseCents?: number; // forfait de déplacement minimum (couvre la zone incluse)
   freeKm: number; // zone de déplacement incluse (aller)
   perKmCents: number; // facturé aller-retour au-delà de la zone
   items: { id: string; name: string; unitCents: number }[]; // objets gravés pour chaque convive
@@ -80,7 +81,7 @@ export function priceOnSite(service: OnSiteService, input: OnSiteInput): PricedO
   const extraHours = Math.max(0, Math.ceil((input.hours - service.includedHours) * 2) / 2); // par demi-heure
   const extraHoursCents = Math.round(extraHours * service.extraHourCents);
   const itemsCents = item.unitCents * input.guests;
-  const travelCents = Math.round(Math.max(0, input.distanceKm - service.freeKm) * 2 * service.perKmCents);
+  const travelCents = (service.travelBaseCents ?? 0) + Math.round(Math.max(0, input.distanceKm - service.freeKm) * 2 * service.perKmCents);
   return {
     serviceId: service.id,
     label: `${service.name}, ${input.hours} h, ${input.guests} ${item.name.toLowerCase()}`,
