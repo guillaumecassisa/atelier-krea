@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CityLinks, Faq, ProductStrip } from "@/components/landing-view";
+import { LIVE_DURATION_TEXT, LiveDuration } from "@/components/live-duration";
 import { demoOnSite } from "@/lib/demo-data";
 import { formatEur, priceOnSite } from "@/lib/pricing";
 import { CITIES, findCity, roadKm } from "@/lib/seo/zone";
@@ -27,6 +28,7 @@ export default async function Page({ params }: PageProps<"/gravure-en-direct/[vi
   const travel = priceOnSite(svc, { serviceId: svc.id, hours: svc.includedHours, guests: 1, itemId: svc.items[0].id, distanceKm: km }).travelCents;
   const faq = [
     { q: `Vous déplacez-vous à ${c.name} ?`, a: `Oui. ${c.name} est à environ ${km} km de l'atelier : le déplacement est estimé à ${formatEur(travel)} et confirmé dans votre devis.` },
+    { q: "Combien de temps dure la prestation ?", a: LIVE_DURATION_TEXT },
     { q: "De quoi avez-vous besoin sur place ?", a: "Un emplacement abrité, une table et une prise électrique. Nous confirmons les détails avec vous et le lieu de réception avant l'événement." },
     { q: "Comment le prix est-il calculé ?", a: `Un forfait de présence de ${formatEur(svc.forfaitCents)} pour ${svc.includedHours} heures, ${formatEur(svc.extraHourCents)} par heure supplémentaire, le prix des objets gravés et le déplacement. Le simulateur en ligne donne le total immédiatement.` },
     { q: "Quand ma date est-elle réservée ?", a: "Après acceptation du devis et encaissement de l'acompte. Avant cela, la date est seulement pré-réservée pendant le paiement." },
@@ -64,6 +66,7 @@ export default async function Page({ params }: PageProps<"/gravure-en-direct/[vi
             <div key={k} className="border-t border-gris py-3"><dt className="text-sm text-muted">{k}</dt><dd className="m-0 mt-1 font-serif text-[26px]">{v}</dd></div>
           ))}
         </dl>
+        <LiveDuration className="mt-8 max-w-xl" />
         <div className="mt-8 flex flex-wrap gap-3">
           <Link href="/gravure-en-direct" className="btn btn-f">Estimer ma prestation</Link>
           <Link href="/reserver" className="btn">Voir les dates libres</Link>

@@ -1,6 +1,7 @@
 "use client";
 import { useMemo, useState } from "react";
 import Link from "next/link";
+import { LiveDuration } from "./live-duration";
 import { formatEur, priceQuote, PricingError, VAT_EXEMPT_MENTION, type OnSiteService, type PricingSettings } from "@/lib/pricing";
 
 type Props = { services: OnSiteService[]; settings: PricingSettings };
@@ -48,6 +49,7 @@ export function LiveSimulator({ services, settings }: Props) {
           <span className="mb-1.5 block text-sm text-muted">Distance du lieu depuis l&apos;atelier (km, aller)</span>
           <input className="field" type="number" min={0} value={km} onChange={(e) => setKm(+e.target.value || 0)} />
         </label>
+        <LiveDuration className="sm:col-span-2" />
         <p className="text-sm text-muted sm:col-span-2">
           Forfait {svc.includedHours} h de présence, puis {formatEur(svc.extraHourCents)} l&apos;heure. Déplacement {formatEur(svc.travelBaseCents ?? 0)} jusqu&apos;à {svc.freeKm} km, puis {formatEur(svc.perKmCents)} par km aller-retour.
         </p>
