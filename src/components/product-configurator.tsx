@@ -5,21 +5,16 @@ import Link from "next/link";
 import { formatEur, priceLine, PricingError, VAT_EXEMPT_MENTION } from "@/lib/pricing";
 import type { CatalogProduct, EngraveZone, ProductImage } from "@/lib/catalog-data";
 import { addToQuote } from "@/lib/quote-cart";
-import { MOTIFS, type MotifId } from "@/lib/motifs";
+import { MOTIFS, MotifSvg, type MotifId } from "@/lib/motifs";
+import { EngraveOverlay, FONTS, type FontId } from "@/components/engrave-preview";
 
-const FONTS = [
-  { id: "capitales", label: "CAPITALES", css: "var(--font-cormorant), serif", scale: 0.85, upper: true },
-  { id: "calligraphie", label: "Calligraphie", css: "var(--font-vibes), cursive", scale: 1.25, upper: false },
-  { id: "classique", label: "Classique", css: "var(--font-cormorant), serif", scale: 1, upper: false },
-  { id: "moderne", label: "Moderne", css: "var(--font-manrope), sans-serif", scale: 0.8, upper: false },
-] as const;
 
 type Props = { product: CatalogProduct; rows: { label: string; unitCents: number | null }[] };
 
 export function ProductConfigurator({ product, rows }: Props) {
   const [text, setText] = useState("Julie");
   const [line2, setLine2] = useState("12.06.2027");
-  const [font, setFont] = useState<(typeof FONTS)[number]["id"]>("capitales");
+  const [font, setFont] = useState<FontId>("capitales");
   const [motif, setMotif] = useState<MotifId>("montagne");
   const [logo, setLogo] = useState<{ url: string; name: string } | null>(null);
   const [qty, setQty] = useState(product.minQuantity);
@@ -48,35 +43,8 @@ export function ProductConfigurator({ product, rows }: Props) {
     }
   }, [product, qty]);
 
-  const f = FONTS.find((x) => x.id === font)!;
   const zoomImg = product.images.find((im) => im.zone);
-  const motifSvg = !logo ? MOTIFS.find((m) => m.id === motif)?.svg : null;
-  const engraving = (zone: EngraveZone) => (
-                <div
-                  className="pointer-events-none absolute flex flex-col items-center justify-center gap-[4%] text-center [container-type:inline-size]"
-                  style={{ left: `${zone.x}%`, top: `${zone.y}%`, width: `${zone.w}%`, height: `${zone.h}%`, transform: `rotate(${zone.rotate ?? 0}deg)`, color: zone.ink }}
-                  aria-hidden
-                >
-                  {motifSvg && <svg viewBox="0 0 100 60" className="h-[44%] max-w-[52%] opacity-90">{motifSvg}</svg>}
-                  {logo && (
-                    // eslint-disable-next-line @next/next/no-img-element -- aperçu local du fichier choisi
-                    <img src={logo.url} alt="" className="max-h-[62%] max-w-[90%] object-contain opacity-80 mix-blend-multiply [filter:grayscale(1)_sepia(1)_brightness(.35)_contrast(1.6)]" />
-                  )}
-                  {text && (
-                    <span
-                      className="block max-w-full leading-none opacity-90 [text-shadow:0_1px_0_rgba(255,255,255,.15)]"
-                      style={{ fontFamily: f.css, fontWeight: f.upper ? 600 : 400, letterSpacing: f.upper ? ".06em" : undefined, textTransform: f.upper ? "uppercase" : undefined, fontSize: `min(${(logo || motif !== "aucun" ? 26 : 36) * f.scale}cqw, ${(170 / Math.max(text.length, 4)) * f.scale}cqw)` }}
-                    >
-                      {text}
-                    </span>
-                  )}
-                  {line2 && (
-                    <span className="block font-serif leading-none opacity-80" style={{ fontSize: `min(12cqw, ${140 / Math.max(line2.length, 6)}cqw)`, letterSpacing: ".08em" }}>
-                      {line2}
-                    </span>
-                  )}
-                </div>
-  );
+  const engraving = (zone: EngraveZone) => <EngraveOverlay zone={zone} design={{ text, line2, font, motif, logoUrl: logo?.url }} />;
 
   const go = (i: number) => {
     const n = Math.max(0, Math.min(product.images.length - 1, i));
@@ -186,7 +154,7 @@ export function ProductConfigurator({ product, rows }: Props) {
                   aria-pressed={motif === m.id && !logo}
                   className={`flex min-h-11 items-center gap-2 rounded-md border px-3 text-sm ${motif === m.id && !logo ? "border-neon text-white" : "border-gris text-muted"}`}
                 >
-                  {m.svg && <svg viewBox="0 0 100 60" className="h-5 w-8" aria-hidden>{m.svg}</svg>}
+                  <MotifSvg id={m.id} className="h-5 w-8" />
                   {m.label}
                 </button>
               ))}

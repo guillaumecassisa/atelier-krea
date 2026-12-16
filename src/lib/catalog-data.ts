@@ -20,6 +20,8 @@ export type CatalogProduct = ProductPricing & {
   onSite: boolean;
   personalization: { text: boolean; textMax: number; logo: boolean };
   leadDays: number;
+  /** Taille réelle de la zone gravée, en mm, pour le fichier SVG de gravure. À mesurer sur la pièce. */
+  engraveMm: { w: number; h: number };
 };
 
 export const catalog: CatalogProduct[] = [
@@ -53,6 +55,7 @@ export const catalog: CatalogProduct[] = [
     ],
     onSite: true,
     personalization: { text: true, textMax: 24, logo: true },
+    engraveMm: { w: 40, h: 28 },
     leadDays: 10,
     basePriceCents: 550,
     unitTiers: [
@@ -98,6 +101,7 @@ export const catalog: CatalogProduct[] = [
     ],
     onSite: true,
     personalization: { text: true, textMax: 20, logo: true },
+    engraveMm: { w: 26, h: 36 },
     leadDays: 10,
     basePriceCents: 350,
     unitTiers: [
@@ -143,6 +147,7 @@ export const catalog: CatalogProduct[] = [
     ],
     onSite: true,
     personalization: { text: true, textMax: 16, logo: true },
+    engraveMm: { w: 24, h: 42 },
     leadDays: 10,
     basePriceCents: 390,
     unitTiers: [

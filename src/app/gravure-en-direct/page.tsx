@@ -3,6 +3,34 @@ import { Suspense } from "react";
 import { LiveSimulator } from "@/components/live-simulator";
 import { loadPricingContext } from "@/lib/server/catalog";
 import { CityLinks } from "@/components/landing-view";
+import Link from "next/link";
+
+const STAGES = [
+  {
+    title: "Avant l'événement",
+    steps: [
+      "Nous choisissons ensemble l'objet gravé, le motif, l'écriture et la ligne commune à tous (date, prénoms des mariés, logo).",
+      "Vous validez l'aperçu du design sur la photo de l'objet.",
+      "Vous recevez le QR code de votre événement, à afficher sur les tables, le plan de table ou près de l'atelier.",
+    ],
+  },
+  {
+    title: "Pendant la soirée",
+    steps: [
+      "L'invité scanne le QR code avec son téléphone et tape son prénom : il voit aussitôt le rendu sur l'objet.",
+      "Il valide et obtient son propre code de gravure, qu'il présente à l'atelier.",
+      "Le code est scanné, le fichier de gravure est prêt sans rien ressaisir, et l'objet est gravé sous ses yeux en quelques instants.",
+    ],
+  },
+  {
+    title: "Après",
+    steps: [
+      "Chaque invité repart avec son objet, gravé à son prénom et au design de l'événement.",
+      "Le solde est réglé selon les conditions de votre devis.",
+      "Avec votre accord, quelques photos peuvent rejoindre nos réalisations.",
+    ],
+  },
+];
 
 export const metadata: Metadata = {
   title: "Gravure laser en direct pour mariages et événements en Provence",
@@ -32,14 +60,36 @@ export default function Page() {
           </Suspense>
         </div>
       </section>
-      <section className="wrap grid gap-8 py-16 md:grid-cols-3">
-        {[
-          ["Avant l'événement", "Nous préparons avec vous le gabarit : prénoms des mariés, date, motif. Vous validez le bon à tirer en ligne."],
-          ["Le jour J", "Installation discrète sur une table, une prise électrique suffit. Chaque invité choisit son prénom ou son message."],
-          ["Après", "Le solde est réglé selon les conditions convenues ; vos photos peuvent rejoindre nos réalisations avec votre accord."],
-        ].map(([t, d]) => (
-          <div key={t}><h3 className="text-2xl">{t}</h3><p className="mt-2 text-muted">{d}</p></div>
-        ))}
+      <section className="wrap py-16">
+        <h2 className="text-[clamp(32px,4.4vw,48px)]">Comment se passe la gravure en direct</h2>
+        <div className="mt-10 grid gap-12 md:grid-cols-3">
+          {STAGES.map((st) => (
+            <div key={st.title}>
+              <h3 className="text-[28px]">{st.title}</h3>
+              <ol className="mt-4 divide-y divide-anthracite border-t border-anthracite">
+                {st.steps.map((x, i) => (
+                  <li key={x} className="grid grid-cols-[2rem_1fr] gap-2 py-3">
+                    <span className="font-serif text-xl text-muted">{i + 1}</span>
+                    <span className="text-muted">{x}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          ))}
+        </div>
+        <div className="mt-10 flex flex-wrap gap-3">
+          <Link href="/organisateur" className="btn">Préparer le QR code de mon événement</Link>
+          <Link href="/reserver" className="btn btn-f">Voir les dates libres</Link>
+        </div>
+      </section>
+      <section className="bg-anthracite py-16">
+        <div className="wrap grid gap-10 md:grid-cols-3">
+          {[
+            ["Sans application", "Vos invités utilisent simplement l'appareil photo de leur téléphone. Ceux qui n'en ont pas donnent leur prénom directement à l'atelier."],
+            ["Sans file d'attente", "Chacun personnalise son objet quand il veut pendant la soirée ; l'atelier grave dans l'ordre d'arrivée des codes, sans ressaisie ni faute de frappe."],
+            ["Ce qu'il faut sur place", "Un emplacement abrité, une table et une prise électrique. L'atelier apporte la machine, les objets et tout le matériel, et s'occupe de l'installation."],
+          ].map(([t, d]) => <div key={t}><h3 className="text-[28px]">{t}</h3><p className="mt-3 text-muted">{d}</p></div>)}
+        </div>
       </section>
       <section className="border-t border-anthracite py-12">
         <div className="wrap">

@@ -1,0 +1,51 @@
+import type { EngraveZone } from "@/lib/catalog-data";
+import { MotifSvg } from "@/lib/motifs";
+
+export const FONTS = [
+  { id: "capitales", label: "CAPITALES", css: "var(--font-cormorant), serif", scale: 0.85, upper: true },
+  { id: "calligraphie", label: "Calligraphie", css: "var(--font-vibes), cursive", scale: 1.25, upper: false },
+  { id: "classique", label: "Classique", css: "var(--font-cormorant), serif", scale: 1, upper: false },
+  { id: "moderne", label: "Moderne", css: "var(--font-manrope), sans-serif", scale: 0.8, upper: false },
+] as const;
+export type FontId = (typeof FONTS)[number]["id"];
+
+export type EngraveDesign = { text: string; line2: string; font: string; motif: string; logoUrl?: string | null };
+
+/** Gravure superposée à la photo, positionnée sur la zone gravable (en % de l'image). */
+export function EngraveOverlay({ zone, design }: { zone: EngraveZone; design: EngraveDesign }) {
+  const f = FONTS.find((x) => x.id === design.font) ?? FONTS[0];
+  const { text, line2, motif, logoUrl } = design;
+  const hasMark = !!logoUrl || (motif && motif !== "aucun");
+  return (
+    <div
+      className="pointer-events-none absolute flex flex-col items-center justify-center gap-[4%] text-center [container-type:inline-size]"
+      style={{ left: `${zone.x}%`, top: `${zone.y}%`, width: `${zone.w}%`, height: `${zone.h}%`, transform: `rotate(${zone.rotate ?? 0}deg)`, color: zone.ink }}
+      aria-hidden
+    >
+      {!logoUrl && <MotifSvg id={motif} className="h-[44%] max-w-[52%] opacity-90" />}
+      {logoUrl && (
+        // eslint-disable-next-line @next/next/no-img-element -- aperçu local du fichier choisi
+        <img src={logoUrl} alt="" className="max-h-[62%] max-w-[90%] object-contain opacity-80 mix-blend-multiply [filter:grayscale(1)_sepia(1)_brightness(.35)_contrast(1.6)]" />
+      )}
+      {text && (
+        <span
+          className="block max-w-full leading-none opacity-90 [text-shadow:0_1px_0_rgba(255,255,255,.15)]"
+          style={{
+            fontFamily: f.css,
+            fontWeight: f.upper ? 600 : 400,
+            letterSpacing: f.upper ? ".06em" : undefined,
+            textTransform: f.upper ? "uppercase" : undefined,
+            fontSize: `min(${(hasMark ? 26 : 36) * f.scale}cqw, ${(170 / Math.max(text.length, 4)) * f.scale}cqw)`,
+          }}
+        >
+          {text}
+        </span>
+      )}
+      {line2 && (
+        <span className="block font-serif leading-none opacity-80" style={{ fontSize: `min(12cqw, ${140 / Math.max(line2.length, 6)}cqw)`, letterSpacing: ".08em" }}>
+          {line2}
+        </span>
+      )}
+    </div>
+  );
+}
