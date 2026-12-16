@@ -1,26 +1,37 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+ * Direction : un atelier, pas une vitrine. Fond noir, texte blanc, gris pour la structure.
+ * Le néon blanc froid est réservé à la lumière du laser : c'est le seul élément lumineux de la page.
+ * Rayons courts et différenciés (champs 6px, boutons 3px), pas d'ombres décoratives, pas d'effets au survol des blocs.
+ */
+@theme {
+  --color-noir: #080808;
+  --color-anthracite: #252525;
+  --color-gris: #414141;
+  --color-neon: #e5f0ff;
+  --color-muted: #a7adb6;
+  --color-bois: #d8c3a5;
+  --font-serif: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-manrope), Inter, system-ui, sans-serif;
+  --font-script: var(--font-vibes), cursive;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+html { color-scheme: dark; }
+body { background: var(--color-noir); color: #fff; font-family: var(--font-sans); line-height: 1.6; }
+h1, h2, h3 { font-family: var(--font-serif); font-weight: 500; line-height: 1.05; letter-spacing: -0.01em; }
+::selection { background: var(--color-neon); color: var(--color-noir); }
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-[1240px] px-5; }
+  .btn { @apply inline-flex min-h-[46px] items-center justify-center rounded-[3px] border border-white/70 px-6 text-[15px] font-semibold text-white hover:border-white hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neon disabled:opacity-40; }
+  .btn-f { @apply border-white bg-white text-noir hover:bg-neon; }
+  .link { @apply underline decoration-gris underline-offset-4 hover:decoration-white; }
+  .panel { @apply rounded-md border border-gris bg-anthracite p-6; }
+  .field { @apply min-h-[46px] w-full rounded-md border border-gris bg-noir px-3 py-2 text-base text-white focus:border-neon focus:outline-none; }
+  .demo-tag { @apply inline-block rounded-[3px] border border-dashed border-gris px-2 py-0.5 text-[13px] text-muted; }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }
