@@ -64,7 +64,8 @@ export function ProductConfigurator({ product, rows }: Props) {
         <div
           ref={track}
           onScroll={(e) => setSlide(Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth))}
-          className="flex snap-x snap-mandatory overflow-x-auto rounded-md bg-[#f4f4f2] [scrollbar-width:none]"
+          className="flex snap-x snap-mandatory overflow-x-auto rounded-md [scrollbar-width:none]"
+          style={{ background: product.images[slide]?.bg }}
           aria-label="Photos du produit"
         >
           {product.images.map((img, i) => (
@@ -78,7 +79,7 @@ export function ProductConfigurator({ product, rows }: Props) {
                   aria-hidden
                 >
                   {!logo && MOTIFS.find((m) => m.id === motif)?.svg && (
-                    <svg viewBox="0 0 100 60" className="h-[44%] w-auto opacity-90">{MOTIFS.find((m) => m.id === motif)!.svg}</svg>
+                    <svg viewBox="0 0 100 60" className="h-[44%] max-w-[52%] opacity-90">{MOTIFS.find((m) => m.id === motif)!.svg}</svg>
                   )}
                   {logo && (
                     // eslint-disable-next-line @next/next/no-img-element -- aperçu local du fichier choisi

@@ -26,7 +26,7 @@ export default function Page() {
               return (
                 <li key={p.id}>
                   <Link href={`/catalogue/${p.slug}`} className="group block">
-                    <div className="overflow-hidden rounded-md bg-[#f4f4f2]">
+                    <div className="overflow-hidden rounded-md" style={{ background: p.images[0].bg }}>
                       <Image src={p.images[0].src} alt={p.images[0].alt} width={p.images[0].width} height={p.images[0].height} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="mx-auto aspect-[4/5] h-auto w-full object-contain p-6" />
                     </div>
                     <h3 className="mt-4 text-[26px] group-hover:text-neon">{p.name}</h3>
