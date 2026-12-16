@@ -26,7 +26,7 @@ export default function Home() {
         <h1 className="max-w-[14ch] text-[clamp(52px,8.4vw,120px)] font-normal leading-[0.98]">Chaque événement mérite sa création.</h1>
         <div className="mt-10 grid gap-8 md:grid-cols-[1fr_auto] md:items-end">
           <p className="max-w-[48ch] text-lg text-muted">
-            L&apos;atelier vient à votre mariage ou à votre fête avec sa machine, et grave sur place un souvenir au prénom de chaque invité.
+            Mariage, anniversaire, baptême, séminaire ou événement d&apos;entreprise : l&apos;atelier vient avec sa machine et grave sur place un objet personnalisé pour chacun de vos invités.
           </p>
           <div className="flex flex-wrap gap-3">
             <Link href="/reserver" className="btn btn-f">Voir les dates libres</Link>
