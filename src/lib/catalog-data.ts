@@ -47,7 +47,7 @@ export const catalog: CatalogProduct[] = [
         alt: "Porte-clés décapsuleur en cuir cognac grainé avec surpiqûre blanche et cordon tressé",
         width: 900,
         height: 1620,
-        zone: { x: 17, y: 37, w: 54, h: 25, ink: "#1d120b" },
+        zone: { x: 14, y: 35, w: 60, h: 30, ink: "#1d120b" },
       },
     ],
     onSite: true,

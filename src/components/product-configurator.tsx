@@ -78,22 +78,22 @@ export function ProductConfigurator({ product, rows }: Props) {
                   aria-hidden
                 >
                   {!logo && MOTIFS.find((m) => m.id === motif)?.svg && (
-                    <svg viewBox="0 0 100 60" className="h-[34%] w-auto opacity-90">{MOTIFS.find((m) => m.id === motif)!.svg}</svg>
+                    <svg viewBox="0 0 100 60" className="h-[44%] w-auto opacity-90">{MOTIFS.find((m) => m.id === motif)!.svg}</svg>
                   )}
                   {logo && (
                     // eslint-disable-next-line @next/next/no-img-element -- aperçu local du fichier choisi
-                    <img src={logo.url} alt="" className="max-h-[55%] max-w-[80%] object-contain opacity-80 mix-blend-multiply [filter:grayscale(1)_sepia(1)_brightness(.35)_contrast(1.6)]" />
+                    <img src={logo.url} alt="" className="max-h-[62%] max-w-[90%] object-contain opacity-80 mix-blend-multiply [filter:grayscale(1)_sepia(1)_brightness(.35)_contrast(1.6)]" />
                   )}
                   {text && (
                     <span
                       className="block max-w-full leading-none opacity-90 [text-shadow:0_1px_0_rgba(255,255,255,.15)]"
-                      style={{ fontFamily: f.css, fontWeight: f.upper ? 600 : 400, letterSpacing: f.upper ? ".06em" : undefined, textTransform: f.upper ? "uppercase" : undefined, fontSize: `min(${(logo || motif !== "aucun" ? 20 : 30) * f.scale}cqw, ${(150 / Math.max(text.length, 4)) * f.scale}cqw)` }}
+                      style={{ fontFamily: f.css, fontWeight: f.upper ? 600 : 400, letterSpacing: f.upper ? ".06em" : undefined, textTransform: f.upper ? "uppercase" : undefined, fontSize: `min(${(logo || motif !== "aucun" ? 26 : 36) * f.scale}cqw, ${(170 / Math.max(text.length, 4)) * f.scale}cqw)` }}
                     >
                       {text}
                     </span>
                   )}
                   {line2 && (
-                    <span className="block font-serif leading-none opacity-80" style={{ fontSize: `min(9cqw, ${120 / Math.max(line2.length, 6)}cqw)`, letterSpacing: ".08em" }}>
+                    <span className="block font-serif leading-none opacity-80" style={{ fontSize: `min(12cqw, ${140 / Math.max(line2.length, 6)}cqw)`, letterSpacing: ".08em" }}>
                       {line2}
                     </span>
                   )}
