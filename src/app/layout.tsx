@@ -27,7 +27,7 @@ const vibes = localFont({ variable: "--font-vibes", src: "../fonts/great-vibes-l
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
-  title: { default: "L'Atelier Kréa, gravure personnalisée en direct pour vos événements", template: "%s | L'Atelier Kréa" },
+  title: { default: "L'Atelier Kréa, personnalisation d'objet pour vos événements", template: "%s | L'Atelier Kréa" },
   description: "Gravure laser en direct sur le lieu de votre mariage ou événement, et créations gravées personnalisées : panneaux, marque-places, cadeaux invités. Vos moments. Nos créations.",
   openGraph: { siteName: "L'Atelier Kréa", locale: "fr_FR", type: "website" },
 };
