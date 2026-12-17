@@ -1,5 +1,5 @@
 import type { EngraveZone } from "@/lib/catalog-data";
-import { MotifSvg } from "@/lib/motifs";
+import { MotifSvg, motifBox } from "@/lib/motifs";
 
 export const FONTS = [
   { id: "capitales", label: "CAPITALES", css: "var(--font-cormorant), serif", scale: 0.85, upper: true },
@@ -22,7 +22,7 @@ export function EngraveOverlay({ zone, design }: { zone: EngraveZone; design: En
       style={{ left: `${zone.x}%`, top: `${zone.y}%`, width: `${zone.w}%`, height: `${zone.h}%`, transform: `rotate(${zone.rotate ?? 0}deg)`, color: zone.ink }}
       aria-hidden
     >
-      {!logoUrl && <MotifSvg id={motif} className="h-[44%] max-w-[52%] opacity-90" />}
+      {!logoUrl && <MotifSvg id={motif} className={`${motifBox(motif).h > motifBox(motif).w ? "h-[54%]" : "h-[44%]"} max-w-[52%] opacity-90`} />}
       {logoUrl && (
         // eslint-disable-next-line @next/next/no-img-element -- aperçu local du fichier choisi
         <img src={logoUrl} alt="" className="max-h-[62%] max-w-[90%] object-contain opacity-80 mix-blend-multiply [filter:grayscale(1)_sepia(1)_brightness(.35)_contrast(1.6)]" />

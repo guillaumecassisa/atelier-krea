@@ -12,10 +12,10 @@ import { EngraveOverlay, FONTS, type FontId } from "@/components/engrave-preview
 type Props = { product: CatalogProduct; rows: { label: string; unitCents: number | null }[] };
 
 export function ProductConfigurator({ product, rows }: Props) {
-  const [text, setText] = useState("Julie");
-  const [line2, setLine2] = useState("12.06.2027");
-  const [font, setFont] = useState<FontId>("capitales");
-  const [motif, setMotif] = useState<MotifId>("montagne");
+  const [text, setText] = useState("C & T");
+  const [line2, setLine2] = useState("15-06-2027");
+  const [font, setFont] = useState<FontId>("calligraphie");
+  const [motif, setMotif] = useState<MotifId>("maries");
   const [logo, setLogo] = useState<{ url: string; name: string } | null>(null);
   const [qty, setQty] = useState(product.minQuantity);
   const [slide, setSlide] = useState(0);
@@ -122,7 +122,7 @@ export function ProductConfigurator({ product, rows }: Props) {
               </label>
               <label>
                 <span className="mb-1.5 block text-sm text-muted">Date ou seconde ligne (facultatif)</span>
-                <input className="field" value={line2} maxLength={30} onChange={(e) => setLine2(e.target.value)} placeholder="12.06.2027" />
+                <input className="field" value={line2} maxLength={30} onChange={(e) => setLine2(e.target.value)} placeholder="15-06-2027" />
               </label>
               <fieldset>
                 <legend className="mb-1.5 text-sm text-muted">Écriture</legend>

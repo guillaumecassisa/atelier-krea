@@ -2,7 +2,7 @@ import "server-only";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import * as opentype from "opentype.js";
-import { findMotif } from "../motifs";
+import { findMotif, motifBox } from "../motifs";
 
 /**
  * Fichier SVG prêt pour le laser (LightBurn, xTool Creative Space…) :
@@ -55,9 +55,10 @@ export async function buildEngraveSvg(opts: { text: string; line2: string; font:
 
   if (hasMotif) {
     const mh = blocks[0] * (h - 2 * pad);
-    const mw = Math.min(innerW * 0.6, (mh * 100) / 60);
-    const mhh = (mw * 60) / 100;
-    parts.push(`<g transform="translate(${(w - mw) / 2} ${y + (mh - mhh) / 2}) scale(${mw / 100})">${motif!.markup.replaceAll("currentColor", "#000")}</g>`);
+    const box = motifBox(opts.motif);
+    const mw = Math.min(innerW * 0.6, (mh * box.w) / box.h);
+    const mhh = (mw * box.h) / box.w;
+    parts.push(`<g transform="translate(${(w - mw) / 2} ${y + (mh - mhh) / 2}) scale(${mw / box.w}) translate(${-box.x} ${-box.y})">${motif!.markup.replaceAll("currentColor", "#000")}</g>`);
     y += mh + gap;
   }
   const textH = blocks[1] * (h - 2 * pad);
