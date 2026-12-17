@@ -37,7 +37,7 @@ export function QuoteRequest({ products, service, settings }: { products: Catalo
   const [communeName, setCommuneName] = useState("");
   const [guests, setGuests] = useState(80);
   const [itemId, setItemId] = useState(onSite[0]?.id ?? "");
-  const [hours, setHours] = useState(service.includedHours);
+  const hours = service.includedHours;
   const [venue, setVenue] = useState("");
   const [day, setDay] = useState<{ date: string; status: DayStatus | null }>({ date: "", status: null });
 
@@ -114,7 +114,6 @@ export function QuoteRequest({ products, service, settings }: { products: Catalo
             Distance: km !== null ? `${km} km de Mallemort, environ ${formatDuration(travelMinutes(km))} de route` : "à calculer",
             "Nombre d'invités": String(guests),
             "Objet gravé": `${prestation.p.name} à ${formatEur(prestation.items.unitHtCents)} pièce`,
-            "Durée de présence": `${hours} h`,
             "Estimation affichée (hors déplacement)": `${formatEur(prestation.total)} (forfait ${formatEur(prestation.base.forfaitCents)}, objets ${formatEur(prestation.items.totalHtCents)}, heures sup. ${formatEur(prestation.base.extraHoursCents)})`,
             "Déplacement (non affiché au client)": km !== null ? `${formatEur(prestation.base.travelCents)} (${km * 2} km aller-retour)` : "à calculer",
           }
@@ -195,10 +194,7 @@ export function QuoteRequest({ products, service, settings }: { products: Catalo
             </div>
             {geoMsg && <p className="-mt-3 text-sm text-muted">{geoMsg}</p>}
             <label><span className={label}>Lieu de réception</span><input className="field" value={venue} maxLength={120} onChange={(e) => setVenue(e.target.value)} required placeholder="Nom du domaine, de la salle…" /></label>
-            <div className="grid gap-4 sm:grid-cols-2">
-              <label><span className={label}>Nombre d&apos;invités</span><input className="field" type="number" min={1} max={2000} value={guests} onChange={(e) => setGuests(Math.max(1, Math.floor(+e.target.value || 1)))} required /></label>
-              <label><span className={label}>Durée de présence (heures)</span><input className="field" type="number" min={1} max={12} step={0.5} value={hours} onChange={(e) => setHours(Math.max(1, +e.target.value || service.includedHours))} /></label>
-            </div>
+            <label><span className={label}>Nombre d&apos;invités</span><input className="field" type="number" min={1} max={2000} value={guests} onChange={(e) => setGuests(Math.max(1, Math.floor(+e.target.value || 1)))} required /></label>
             <label>
               <span className={label}>Objet gravé pour chaque invité</span>
               <select className="field" value={itemId} onChange={(e) => setItemId(e.target.value)}>
