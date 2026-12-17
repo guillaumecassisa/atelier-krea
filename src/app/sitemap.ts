@@ -10,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/", 1),
     page("/gravure-en-direct", 0.9),
     page("/catalogue", 0.9),
+    page("/sur-mesure", 0.6),
     ...LANDINGS.map((l) => page(`/${l.slug}`, 0.8)),
     ...catalog.map((p) => page(`/catalogue/${p.slug}`, 0.8)),
     ...CITIES.map((c) => page(`/gravure-en-direct/${c.slug}`, 0.7)),

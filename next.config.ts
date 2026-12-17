@@ -13,7 +13,6 @@ const nextConfig: NextConfig = {
       { source: "/mariages", destination: "/gravure-en-direct", permanent: true },
       { source: "/realisations", destination: "/", permanent: true },
       { source: "/designs", destination: "/catalogue", permanent: false },
-      { source: "/sur-mesure", destination: "/devis", permanent: false },
       { source: "/a-propos", destination: "/", permanent: false },
       { source: "/espace-client", destination: "/", permanent: false },
       { source: "/conditions-:sujet", destination: "/cgv", permanent: false },

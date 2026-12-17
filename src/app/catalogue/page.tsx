@@ -18,7 +18,7 @@ export default function Page() {
       <p className="mt-3 max-w-[64ch] text-muted">
         Commandez vos objets personnalisés à l&apos;avance, à partir d&apos;une pièce, pour les offrir pendant votre événement. Certains peuvent aussi être gravés en direct, devant vos invités.
       </p>
-      {cats.map((c) => (
+      {cats.map((c, ci) => (
         <div key={c} className="mt-12">
           <h2 className="text-[clamp(28px,3.6vw,40px)]">{c}</h2>
           <ul className="mt-6 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
@@ -39,9 +39,20 @@ export default function Page() {
                 </li>
               );
             })}
+            {ci === cats.length - 1 && <li>
+              <Link href="/sur-mesure" className="group block">
+                <div className="flex aspect-[4/5] flex-col items-center justify-center gap-6 overflow-hidden rounded-md border border-dashed border-gris p-8 text-center">
+                  <Image src="/atelier-gravure-ligne.webp" alt="" width={1029} height={893} className="h-auto w-3/5 opacity-80" />
+                  <p className="max-w-[24ch] text-muted">Un objet, une matière, une idée qui n&apos;est pas ici ? On le crée pour vous.</p>
+                </div>
+                <h3 className="mt-4 text-[26px] group-hover:text-neon">Votre produit sur mesure</h3>
+                <p className="mt-1 text-muted">Parlez-nous de votre projet</p>
+              </Link>
+            </li>}
           </ul>
         </div>
       ))}
+      <p className="mt-14 border-t border-gris pt-8 font-serif text-[clamp(24px,3vw,32px)]">Plein d&apos;autres produits arrivent bientôt.</p>
     </section>
   );
 }
