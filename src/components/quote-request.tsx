@@ -28,7 +28,8 @@ export function QuoteRequest({ products, service, settings }: { products: Catalo
   // Commun
   const [date, setDate] = useState("");
   const [message, setMessage] = useState("");
-  const [contact, setContact] = useState("");
+  const [client, setClient] = useState({ nom: "", prenom: "", tel: "", email: "", adresse: "" });
+  const setC = (k: keyof typeof client) => (e: { target: { value: string } }) => setClient((c) => ({ ...c, [k]: e.target.value }));
   const [state, setState] = useState<{ ok?: boolean; msg?: string; busy?: boolean }>({});
 
   // Prestation
@@ -80,7 +81,7 @@ export function QuoteRequest({ products, service, settings }: { products: Catalo
     const items = tierLine(p, guests, true);
     const base = priceOnSite({ ...service, items: [{ id: p.id, name: p.name, unitCents: items.unitHtCents }] }, { serviceId: service.id, hours, guests, itemId: p.id, distanceKm: km ?? 0 });
     // Le déplacement n'est pas affiché au client : il est chiffré dans le devis
-    const total = base.forfaitCents + base.extraHoursCents + items.totalHtCents;
+    const total = base.forfaitCents + items.totalHtCents;
     return { p, items, base, total };
   }, [onSite, itemId, guests, service, hours, km]);
 
@@ -114,7 +115,7 @@ export function QuoteRequest({ products, service, settings }: { products: Catalo
             Distance: km !== null ? `${km} km de Mallemort, environ ${formatDuration(travelMinutes(km))} de route` : "à calculer",
             "Nombre d'invités": String(guests),
             "Objet gravé": `${prestation.p.name} à ${formatEur(prestation.items.unitHtCents)} pièce`,
-            "Estimation affichée (hors déplacement)": `${formatEur(prestation.total)} (forfait ${formatEur(prestation.base.forfaitCents)}, objets ${formatEur(prestation.items.totalHtCents)}, heures sup. ${formatEur(prestation.base.extraHoursCents)})`,
+            "Estimation affichée (hors déplacement)": `${formatEur(prestation.total)} (forfait ${formatEur(prestation.base.forfaitCents)}, objets ${formatEur(prestation.items.totalHtCents)})`,
             "Déplacement (non affiché au client)": km !== null ? `${formatEur(prestation.base.travelCents)} (${km * 2} km aller-retour)` : "à calculer",
           }
         : {
@@ -127,9 +128,12 @@ export function QuoteRequest({ products, service, settings }: { products: Catalo
       _subject: mode === "prestation" ? `Devis gravure en direct : ${guests} invités, ${dateFr}, ${commune?.nom ?? cp}` : `Devis catalogue : ${dateFr}`,
       _template: "table",
       _captcha: "false",
-      ...(contact.includes("@") && { _replyto: contact }),
+      _replyto: client.email,
       ...details,
-      Contact: contact,
+      Client: `${client.prenom} ${client.nom}`,
+      Téléphone: client.tel,
+      "E-mail": client.email,
+      "Adresse de facturation": client.adresse,
       Message: message || "(aucun)",
       _honey: "",
     };
@@ -223,7 +227,16 @@ export function QuoteRequest({ products, service, settings }: { products: Catalo
         )}
 
         <label><span className={label}>Message</span><textarea className="field" rows={4} value={message} onChange={(e) => setMessage(e.target.value)} placeholder="Thème, prénoms des mariés, questions…" /></label>
-        <label><span className={label}>Votre e-mail ou téléphone, pour vous répondre</span><input className="field" value={contact} maxLength={120} onChange={(e) => setContact(e.target.value)} required autoComplete="email" /></label>
+        <fieldset className="grid gap-4">
+          <legend className="mb-3 font-serif text-[24px]">Vos coordonnées</legend>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <label><span className={label}>Nom</span><input className="field" value={client.nom} maxLength={80} onChange={setC("nom")} required autoComplete="family-name" /></label>
+            <label><span className={label}>Prénom</span><input className="field" value={client.prenom} maxLength={80} onChange={setC("prenom")} required autoComplete="given-name" /></label>
+            <label><span className={label}>Téléphone</span><input className="field" type="tel" value={client.tel} maxLength={20} onChange={setC("tel")} required autoComplete="tel" /></label>
+            <label><span className={label}>E-mail</span><input className="field" type="email" value={client.email} maxLength={120} onChange={setC("email")} required autoComplete="email" /></label>
+          </div>
+          <label><span className={label}>Adresse de facturation</span><textarea className="field" rows={2} value={client.adresse} maxLength={240} onChange={setC("adresse")} required autoComplete="street-address" placeholder="Numéro, rue, code postal, ville" /></label>
+        </fieldset>
       </div>
 
       {/* Estimation */}
@@ -232,7 +245,6 @@ export function QuoteRequest({ products, service, settings }: { products: Catalo
         {mode === "prestation" && prestation ? (
           <>
             {row(`Forfait ${service.includedHours} h de présence`, formatEur(prestation.base.forfaitCents))}
-            {prestation.base.extraHoursCents > 0 && row("Heures supplémentaires", formatEur(prestation.base.extraHoursCents))}
             {row(`${guests} × ${prestation.p.name.toLowerCase()} à ${formatEur(prestation.items.unitHtCents)}`, formatEur(prestation.items.totalHtCents))}
             {row("Déplacement", "dans le devis")}
             <div className="mt-2 flex items-baseline justify-between border-t border-gris pt-3"><span className="text-muted">Total hors déplacement</span><span className="font-serif text-[40px]">{formatEur(prestation.total)}</span></div>

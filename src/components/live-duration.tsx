@@ -10,7 +10,7 @@ export function LiveDuration({ className = "" }: { className?: string }) {
         <div className="flex gap-1.5"><dt>Préparation</dt><dd className="m-0 text-white">1 h</dd></div>
         <div className="flex gap-1.5"><dt>Gravure en direct</dt><dd className="m-0 text-white">2 h</dd></div>
       </dl>
-      <p className="mt-2 text-sm text-muted">Installation, réglages et essais, puis gravure pour vos invités. Au-delà, chaque heure supplémentaire est facturée à part.</p>
+      <p className="mt-2 text-sm text-muted">Installation, réglages et essais, puis gravure pour vos invités. La durée s&apos;ajuste ensuite avec vous selon votre événement.</p>
     </div>
   );
 }

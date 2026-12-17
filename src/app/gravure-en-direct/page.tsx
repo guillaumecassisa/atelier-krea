@@ -49,7 +49,7 @@ export default function Page() {
         <div className="wrap grid items-center gap-8 md:grid-cols-[1.2fr_1fr]">
           <div>
             <h2 className="text-[clamp(32px,5vw,48px)]">Votre devis en une minute</h2>
-            <p className="mt-3 max-w-[56ch] text-muted">Indiquez la date, le code postal du lieu et le nombre d&apos;invités : le forfait, les objets, le déplacement et l&apos;acompte se calculent aussitôt.</p>
+            <p className="mt-3 max-w-[56ch] text-muted">Indiquez la date, le code postal du lieu et le nombre d&apos;invités : le forfait et le prix des objets s&apos;affichent aussitôt, le déplacement est précisé dans le devis.</p>
             <Link href="/devis?type=prestation" className="btn btn-f mt-6">Demander mon devis</Link>
           </div>
           <LiveDuration />

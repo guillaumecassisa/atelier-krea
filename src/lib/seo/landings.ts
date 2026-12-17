@@ -63,7 +63,7 @@ export const LANDINGS: Landing[] = [
     sections: [
       { h2: "Pour quels événements", text: "Séminaires, conventions, soirées de fin d'année, lancements de produit, journées clients et salons professionnels." },
       { h2: "Votre logo sur un objet utile", text: "Décapsuleur en cuir, porte-clés en bois : le logo est préparé à l'avance et validé par vos soins ; chaque participant y ajoute son prénom." },
-      { h2: "Une prestation simple à organiser", text: "Une table et une prise électrique suffisent. Le prix comprend un forfait de présence, les objets gravés et le déplacement, calculés en ligne avant tout engagement." },
+      { h2: "Une prestation simple à organiser", text: "Une table et une prise électrique suffisent. Le prix comprend un forfait de présence et les objets gravés, estimés en ligne ; le déplacement est précisé dans le devis." },
     ],
     products: ["decapsuleur-cuir", "porte-cles-bois-languette", "porte-cles-bois"],
     onSite: true,

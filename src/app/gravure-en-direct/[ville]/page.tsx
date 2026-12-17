@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { CityLinks, Faq, ProductStrip } from "@/components/landing-view";
 import { LIVE_DURATION_TEXT, LiveDuration } from "@/components/live-duration";
 import { demoOnSite } from "@/lib/demo-data";
-import { formatEur, priceOnSite } from "@/lib/pricing";
+import { formatEur } from "@/lib/pricing";
 import { CITIES, findCity, roadKm } from "@/lib/seo/zone";
 import { JsonLd, SITE_URL, breadcrumb, faqPage } from "@/lib/seo/jsonld";
 
@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: PageProps<"/gravure-en-direct
   const c = findCity((await params).ville);
   if (!c) return {};
   const title = `Gravure laser en direct pour mariage et événement à ${c.name}`;
-  const description = `Animation de gravure en direct à ${c.name} (${c.dept}) : chaque invité repart avec un porte-clés ou un décapsuleur gravé à son prénom. Prix et déplacement calculés en ligne.`;
+  const description = `Animation de gravure en direct à ${c.name} (${c.dept}) : chaque invité repart avec un porte-clés ou un décapsuleur gravé à son prénom. Estimation en ligne et devis rapide.`;
   return { title, description, alternates: { canonical: `/gravure-en-direct/${c.slug}` }, openGraph: { title, description } };
 }
 
@@ -25,12 +25,11 @@ export default async function Page({ params }: PageProps<"/gravure-en-direct/[vi
   if (!c) notFound();
   const svc = demoOnSite[0];
   const km = roadKm(c);
-  const travel = priceOnSite(svc, { serviceId: svc.id, hours: svc.includedHours, guests: 1, itemId: svc.items[0].id, distanceKm: km }).travelCents;
   const faq = [
-    { q: `Vous déplacez-vous à ${c.name} ?`, a: `Oui. ${c.name} est à environ ${km} km de l'atelier : le déplacement est estimé à ${formatEur(travel)} et confirmé dans votre devis.` },
+    { q: `Vous déplacez-vous à ${c.name} ?`, a: `Oui. ${c.name} est à environ ${km} km de l'atelier : le déplacement est précisé dans votre devis.` },
     { q: "Combien de temps dure la prestation ?", a: LIVE_DURATION_TEXT },
     { q: "De quoi avez-vous besoin sur place ?", a: "Un emplacement abrité, une table et une prise électrique. Nous confirmons les détails avec vous et le lieu de réception avant l'événement." },
-    { q: "Comment le prix est-il calculé ?", a: `Un forfait de présence de ${formatEur(svc.forfaitCents)} pour ${svc.includedHours} heures, ${formatEur(svc.extraHourCents)} par heure supplémentaire, le prix des objets gravés et le déplacement. La page de demande de devis donne le total immédiatement, déplacement compris.` },
+    { q: "Comment le prix est-il calculé ?", a: `Un forfait de présence de ${formatEur(svc.forfaitCents)} pour ${svc.includedHours} heures en général, puis le prix des objets gravés. La durée s'ajuste avec vous selon l'événement, et le déplacement est précisé dans le devis.` },
     { q: "Quand ma date est-elle réservée ?", a: "Après acceptation du devis et encaissement de l'acompte. Avant cela, la date est seulement pré-réservée pendant le paiement." },
   ];
 
@@ -57,11 +56,9 @@ export default async function Page({ params }: PageProps<"/gravure-en-direct/[vi
         <p className="mt-5 max-w-[62ch] text-lg text-muted">
           {c.local} Pendant le cocktail ou la soirée, chaque invité donne son prénom et repart avec un objet gravé devant lui, sur le design que vous avez choisi.
         </p>
-        <dl className="mt-8 grid max-w-2xl gap-x-8 sm:grid-cols-3">
+        <dl className="mt-8 grid max-w-sm gap-x-8">
           {[
             ["Forfait de présence", `${formatEur(svc.forfaitCents)} pour ${svc.includedHours} h`],
-            ["Distance de l'atelier", `environ ${km} km`],
-            ["Déplacement estimé", formatEur(travel)],
           ].map(([k, v]) => (
             <div key={k} className="border-t border-gris py-3"><dt className="text-sm text-muted">{k}</dt><dd className="m-0 mt-1 font-serif text-[26px]">{v}</dd></div>
           ))}
