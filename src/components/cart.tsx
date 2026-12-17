@@ -1,4 +1,5 @@
 "use client";
+import { NumberField } from "@/components/number-field";
 import Link from "next/link";
 import { useMemo, useState, useSyncExternalStore } from "react";
 import type { CatalogProduct } from "@/lib/catalog-data";
@@ -108,7 +109,7 @@ export function Cart({ products }: { products: CatalogProduct[] }) {
                 {describe(r.i) && <p className="truncate text-sm text-muted">{describe(r.i)}</p>}
                 <p className="text-sm text-muted">{r.onQuote ? "Prix sur devis" : `${formatEur(r.unit)} pièce, soit ${formatEur(r.total)}`}</p>
               </div>
-              <input className="field" type="number" min={1} aria-label={`Quantité, ${r.p.name}`} value={r.i.quantity} onChange={(e) => setQty(k, +e.target.value)} />
+              <NumberField aria-label={`Quantité, ${r.p.name}`} value={r.i.quantity} max={5000} onChange={(n) => setQty(k, n)} />
               <button type="button" className="size-11 rounded-md border border-gris text-muted" aria-label={`Retirer ${r.p.name}`} onClick={() => remove(k)}>×</button>
             </li>
           ))}

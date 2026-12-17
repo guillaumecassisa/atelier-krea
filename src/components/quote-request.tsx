@@ -1,4 +1,5 @@
 "use client";
+import { NumberField } from "@/components/number-field";
 import { useEffect, useMemo, useState } from "react";
 import type { CatalogProduct } from "@/lib/catalog-data";
 import { formatEur, priceLine, priceOnSite, VAT_EXEMPT_MENTION, type OnSiteService, type PricingSettings } from "@/lib/pricing";
@@ -144,7 +145,7 @@ export function QuoteRequest({ products, service, settings }: { products: Catalo
             </div>
             {geoMsg && <p className="-mt-3 text-sm text-muted">{geoMsg}</p>}
             <label><span className={label}>Lieu de réception</span><input className="field" value={venue} maxLength={120} onChange={(e) => setVenue(e.target.value)} required placeholder="Nom du domaine, de la salle…" /></label>
-            <label><span className={label}>Nombre d&apos;invités</span><input className="field" type="number" min={1} max={2000} value={guests} onChange={(e) => setGuests(Math.max(1, Math.floor(+e.target.value || 1)))} required /></label>
+            <label><span className={label}>Nombre d&apos;invités</span><NumberField min={1} max={2000} value={guests} onChange={setGuests} required /></label>
             <label>
               <span className={label}>Objet gravé pour chaque invité</span>
               <select className="field" value={itemId} onChange={(e) => setItemId(e.target.value)}>

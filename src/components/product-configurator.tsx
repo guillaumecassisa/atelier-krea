@@ -1,4 +1,5 @@
 "use client";
+import { NumberField } from "@/components/number-field";
 import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -225,7 +226,7 @@ export function ProductConfigurator({ product, rows }: Props) {
           </div>
           <label>
             <span className="mb-1.5 block text-sm text-muted">Quantité</span>
-            <input className="field max-w-40" type="number" min={product.minQuantity} value={qty} onChange={(e) => setQty(Math.max(1, Math.floor(+e.target.value || 1)))} />
+            <NumberField className="field max-w-40" min={product.minQuantity} max={5000} value={qty} onChange={setQty} />
           </label>
 
           <div className="flex items-baseline justify-between border-t border-gris pt-4" aria-live="polite">
