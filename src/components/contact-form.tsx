@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { readQuote } from "@/lib/quote-cart";
+import { CONTACT_EMAIL, FORM_ENDPOINT } from "@/lib/contact";
 
 /** Demande de devis en quatre informations, plus un moyen de répondre. */
 export function ContactForm() {
@@ -18,11 +19,26 @@ export function ContactForm() {
     e.preventDefault();
     const form = e.currentTarget;
     setState({ busy: true });
-    const data = { ...Object.fromEntries([...new FormData(form)].filter(([, v]) => v !== "")), ...(selection && { products: selection }) };
-    const r = await fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) }).catch(() => null);
+    const f = Object.fromEntries(new FormData(form)) as Record<string, string>;
+    const date = f.eventDate ? new Date(f.eventDate + "T12:00").toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric" }) : "";
+    const payload = {
+      _subject: `Demande de devis : ${f.guests} pers., ${date}, ${f.venue}`,
+      _template: "table",
+      _captcha: "false",
+      ...(f.contact.includes("@") && { _replyto: f.contact }),
+      Lieu: f.venue,
+      Date: date,
+      "Nombre de personnes": f.guests,
+      Contact: f.contact,
+      Message: f.message || "(aucun)",
+      ...(selection && { "Sélection du devis": selection }),
+      _honey: f._honey ?? "",
+    };
+    const r = await fetch(FORM_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(payload) }).catch(() => null);
     const j = r ? await r.json().catch(() => ({})) : {};
-    if (r?.ok) { setState({ ok: true, msg: "Merci, votre demande est bien reçue. Nous revenons vers vous rapidement avec votre devis." }); form.reset(); }
-    else setState({ msg: j.error ?? "Envoi impossible, merci de réessayer." });
+    const ok = r?.ok && String(j.success) === "true";
+    if (ok) { setState({ ok: true, msg: "Merci, votre demande est bien reçue. Nous revenons vers vous rapidement avec votre devis." }); form.reset(); }
+    else setState({ msg: `L’envoi n’a pas abouti. Écrivez-nous directement à ${CONTACT_EMAIL}.` });
   }
 
   const field = "mb-1.5 block text-sm text-muted";
@@ -33,6 +49,7 @@ export function ContactForm() {
       <label><span className={field}>Nombre de personnes</span><input className="field" name="guests" type="number" min={1} inputMode="numeric" required /></label>
       <label className="sm:col-span-2"><span className={field}>Message</span><textarea className="field" name="message" rows={4} placeholder="Gravure en direct, objets souhaités, questions…" /></label>
       <label className="sm:col-span-2"><span className={field}>Votre e-mail ou téléphone, pour vous répondre</span><input className="field" name="contact" required maxLength={120} autoComplete="email" /></label>
+      <input type="text" name="_honey" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
       {selection && <p className="text-sm text-muted sm:col-span-2">Votre sélection sera jointe : {selection}.</p>}
       <div className="sm:col-span-2"><button className="btn btn-f" disabled={state.busy}>{state.busy ? "Envoi…" : "Demander mon devis"}</button></div>
       {state.msg && <p role="status" className={`sm:col-span-2 ${state.ok ? "text-neon" : "text-muted"}`}>{state.msg}</p>}
