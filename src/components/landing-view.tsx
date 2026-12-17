@@ -62,7 +62,7 @@ export function LandingView({ l }: { l: Landing }) {
         <p className="mt-5 max-w-[62ch] text-lg text-muted">{l.intro}</p>
         <div className="mt-8 flex flex-wrap gap-3">
           <Link href="/catalogue" className="btn btn-f">Voir les objets</Link>
-          {l.onSite && <Link href="/gravure-en-direct" className="btn">Estimer la gravure en direct</Link>}
+          {l.onSite && <Link href="/devis?type=prestation" className="btn">Demander un devis</Link>}
         </div>
       </section>
       <section className="border-t border-anthracite py-16">

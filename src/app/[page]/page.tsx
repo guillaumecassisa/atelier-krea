@@ -8,7 +8,6 @@ import { LANDINGS, findLanding } from "@/lib/seo/landings";
 const PAGES: Record<string, { title: string; text: string; legal?: boolean }> = {
   designs: { title: "Nos designs", text: "Minimaliste, chic, romantique, bohème, champêtre, floral, art déco, monogramme, calligraphie : choisissez un style et appliquez-le à l'objet gravé en direct comme à toute votre décoration." },
   "sur-mesure": { title: "Création sur mesure", text: "Envoyez vos inspirations, votre logo ou un dessin : l'atelier crée un design original, vous commentez chaque version et validez le bon à tirer avant toute gravure." },
-  realisations: { title: "Nos réalisations", text: "Le portfolio présentera uniquement des réalisations dont les photos ont été autorisées par les clients." },
   "a-propos": { title: "À propos", text: "L'Atelier Kréa grave des souvenirs personnalisés, en direct pendant vos événements comme à l'atelier." },
   "espace-client": { title: "Mon espace client", text: "Votre événement, votre date, vos designs à valider, vos devis, paiements, factures, messages et le suivi de votre prestation, avec le compte à rebours jusqu'au jour J. Accès partagé avec votre partenaire." },
   "mentions-legales": { title: "Mentions légales", text: "", legal: true },
@@ -49,7 +48,7 @@ export default async function Page({ params }: PageProps<"/[page]">) {
       {!p.legal && <span className="demo-tag mt-4">Page en cours de construction</span>}
       <div className="mt-8 flex flex-wrap gap-3">
         <Link href="/gravure-en-direct" className="btn btn-f">Gravure en direct</Link>
-        <Link href="/reserver" className="btn">Réserver ma date</Link>
+        <Link href="/devis" className="btn">Demander un devis</Link>
       </div>
     </section>
   );

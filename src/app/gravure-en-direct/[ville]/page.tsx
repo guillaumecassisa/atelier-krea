@@ -30,7 +30,7 @@ export default async function Page({ params }: PageProps<"/gravure-en-direct/[vi
     { q: `Vous déplacez-vous à ${c.name} ?`, a: `Oui. ${c.name} est à environ ${km} km de l'atelier : le déplacement est estimé à ${formatEur(travel)} et confirmé dans votre devis.` },
     { q: "Combien de temps dure la prestation ?", a: LIVE_DURATION_TEXT },
     { q: "De quoi avez-vous besoin sur place ?", a: "Un emplacement abrité, une table et une prise électrique. Nous confirmons les détails avec vous et le lieu de réception avant l'événement." },
-    { q: "Comment le prix est-il calculé ?", a: `Un forfait de présence de ${formatEur(svc.forfaitCents)} pour ${svc.includedHours} heures, ${formatEur(svc.extraHourCents)} par heure supplémentaire, le prix des objets gravés et le déplacement. Le simulateur en ligne donne le total immédiatement.` },
+    { q: "Comment le prix est-il calculé ?", a: `Un forfait de présence de ${formatEur(svc.forfaitCents)} pour ${svc.includedHours} heures, ${formatEur(svc.extraHourCents)} par heure supplémentaire, le prix des objets gravés et le déplacement. La page de demande de devis donne le total immédiatement, déplacement compris.` },
     { q: "Quand ma date est-elle réservée ?", a: "Après acceptation du devis et encaissement de l'acompte. Avant cela, la date est seulement pré-réservée pendant le paiement." },
   ];
 
@@ -68,8 +68,8 @@ export default async function Page({ params }: PageProps<"/gravure-en-direct/[vi
         </dl>
         <LiveDuration className="mt-8 max-w-xl" />
         <div className="mt-8 flex flex-wrap gap-3">
-          <Link href="/gravure-en-direct" className="btn btn-f">Estimer ma prestation</Link>
-          <Link href="/reserver" className="btn">Voir les dates libres</Link>
+          <Link href="/devis?type=prestation" className="btn btn-f">Demander mon devis</Link>
+          <Link href="/gravure-en-direct" className="btn">Comment ça se passe</Link>
         </div>
       </section>
       <section className="border-t border-anthracite py-16">

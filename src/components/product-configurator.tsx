@@ -191,7 +191,7 @@ export function ProductConfigurator({ product, rows }: Props) {
           </div>
           <div className="flex flex-wrap gap-3">
             <button className="btn btn-f" type="submit">{typeof price === "object" && price?.onQuote ? "Demander un devis" : "Ajouter à mon devis"}</button>
-            <Link href="/devis" className="btn">Voir mon devis</Link>
+            <Link href="/devis?type=catalogue" className="btn">Voir mon devis</Link>
           </div>
           {msg && <p role="status" className="text-neon">{msg}</p>}
         </form>

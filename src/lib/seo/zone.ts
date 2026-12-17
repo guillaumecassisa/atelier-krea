@@ -2,7 +2,7 @@
  * Secteur d'intervention de la gravure en direct.
  * La distance est estimée à vol d'oiseau × 1,25 depuis l'atelier : c'est une indication, le devis fait foi.
  */
-const ATELIER = { lat: 43.73, lng: 5.18 };
+import { ATELIER_COORDS as ATELIER } from "../geo";
 
 export type City = {
   slug: string;

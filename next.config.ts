@@ -3,6 +3,15 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
+  // Une seule page pour la demande de devis et la réservation de date
+  async redirects() {
+    return [
+      { source: "/reserver", destination: "/devis?type=prestation", permanent: true },
+      { source: "/contact", destination: "/devis", permanent: true },
+      { source: "/evenements", destination: "/mariages", permanent: true },
+      { source: "/realisations", destination: "/", permanent: true },
+    ];
+  },
   // Polices lues par le générateur de fichiers SVG de gravure
   outputFileTracingIncludes: { "/api/live/svg/[token]": ["./src/fonts/woff/**"] },
   partialPrefetching: true,

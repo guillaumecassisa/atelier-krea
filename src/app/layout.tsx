@@ -38,18 +38,14 @@ export const metadata: Metadata = {
 
 const NAV = [
   ["/gravure-en-direct", "Gravure en direct"],
-  ["/mariages", "Mariages"],
-  ["/evenements", "Événements"],
+  ["/mariages", "Mariages et événements"],
   ["/catalogue", "Catalogue"],
-  ["/realisations", "Réalisations"],
-  ["/contact", "Demande de devis"],
+  ["/devis", "Demande de devis"],
 ] as const;
 
 const MORE = [
   ["/designs", "Nos designs"],
   ["/sur-mesure", "Création sur mesure"],
-  ["/devis", "Préparer mon devis"],
-  ["/reserver", "Réserver une date"],
   ["/a-propos", "À propos"],
   ["/espace-client", "Mon espace client"],
 ] as const;
@@ -81,8 +77,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             </nav>
             <div className="ml-auto flex gap-2">
               <Link href="/espace-client" className="hidden min-h-10 items-center px-2 text-sm text-muted hover:text-white xl:inline-flex">Mon espace</Link>
-              <Link href="/sur-mesure" className="btn hidden min-h-10 px-4 text-sm sm:inline-flex">Créer mon projet</Link>
-              <Link href="/reserver" className="btn btn-f min-h-10 px-4 text-sm">Réserver ma date</Link>
+              <Link href="/devis?type=catalogue" className="btn hidden min-h-10 px-4 text-sm sm:inline-flex">Commander des objets</Link>
+              <Link href="/devis?type=prestation" className="btn btn-f min-h-10 px-4 text-sm">Réserver ma date</Link>
             </div>
           </div>
         </header>

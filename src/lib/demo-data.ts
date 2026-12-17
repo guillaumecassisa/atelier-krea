@@ -15,9 +15,10 @@ export const demoOnSite: OnSiteService[] = [
     includedHours: 3,
     extraHourCents: 10000,
     minGuests: 1,
-    travelBaseCents: 3000,
-    freeKm: 30,
-    perKmCents: 50,
+    // Déplacement : 1 € par km parcouru (aller-retour) depuis l'atelier de Mallemort
+    travelBaseCents: 0,
+    freeKm: 0,
+    perKmCents: 100,
     // Objets gravés sur place : uniquement des produits du catalogue marqués « gravable sur site », au prix catalogue
     items: catalog.filter((p) => p.onSite).map((p) => ({ id: p.id, name: p.name, unitCents: p.basePriceCents })),
   },

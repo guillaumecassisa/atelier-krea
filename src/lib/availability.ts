@@ -5,10 +5,11 @@
 
 export type DayLoad = { day: string; capacity: number; used: number; pending: number };
 
-export type DayStatus = "disponible" | "limitee" | "en_attente" | "complet" | "indisponible";
+export type DayStatus = "disponible" | "forte_demande" | "limitee" | "en_attente" | "complet" | "indisponible";
 
 export const STATUS_LABEL: Record<DayStatus, string> = {
   disponible: "Disponible",
+  forte_demande: "Forte demande",
   limitee: "Disponibilité limitée",
   en_attente: "En attente de confirmation",
   complet: "Complet",
@@ -29,8 +30,11 @@ export function dayStatus(load: DayLoad, opts: { today: string; minLeadDays: num
   const need = opts.requestedUnits ?? 1;
   if (free < need) return load.pending > 0 ? "en_attente" : "complet";
   if (load.pending > 0) return "en_attente";
-  if (free / load.capacity <= (opts.limitedRatio ?? 0.3)) return "limitee";
+  if (free / load.capacity < 1 && free / load.capacity <= (opts.limitedRatio ?? 0.3)) return "limitee";
+  // Saison des mariages : de mai à septembre, les dates partent vite
+  const month = Number(load.day.slice(5, 7));
+  if (month >= 5 && month <= 9) return "forte_demande";
   return "disponible";
 }
 
-export const canBook = (s: DayStatus) => s === "disponible" || s === "limitee" || s === "en_attente";
+export const canBook = (s: DayStatus) => s === "disponible" || s === "forte_demande" || s === "limitee" || s === "en_attente";

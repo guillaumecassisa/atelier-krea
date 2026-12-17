@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
-import { LiveSimulator } from "@/components/live-simulator";
-import { loadPricingContext } from "@/lib/server/catalog";
+import { LiveDuration } from "@/components/live-duration";
 import { CityLinks } from "@/components/landing-view";
 import Link from "next/link";
 
@@ -38,11 +36,6 @@ export const metadata: Metadata = {
   description: "L'atelier s'installe sur le lieu de votre mariage ou événement et grave en direct un objet personnalisé pour chaque invité. Estimation instantanée et réservation en ligne.",
 };
 
-async function Simulator() {
-  const ctx = await loadPricingContext();
-  return <LiveSimulator services={[...ctx.services.values()]} settings={ctx.settings} />;
-}
-
 export default function Page() {
   return (
     <>
@@ -53,11 +46,13 @@ export default function Page() {
         </p>
       </section>
       <section className="bg-anthracite py-16">
-        <div className="wrap">
-          <h2 className="mb-8 text-[clamp(32px,5vw,48px)]">Estimez votre prestation</h2>
-          <Suspense fallback={<p className="text-muted">Chargement des tarifs…</p>}>
-            <Simulator />
-          </Suspense>
+        <div className="wrap grid items-center gap-8 md:grid-cols-[1.2fr_1fr]">
+          <div>
+            <h2 className="text-[clamp(32px,5vw,48px)]">Votre devis en une minute</h2>
+            <p className="mt-3 max-w-[56ch] text-muted">Indiquez la date, le code postal du lieu et le nombre d&apos;invités : le forfait, les objets, le déplacement et l&apos;acompte se calculent aussitôt.</p>
+            <Link href="/devis?type=prestation" className="btn btn-f mt-6">Demander mon devis</Link>
+          </div>
+          <LiveDuration />
         </div>
       </section>
       <section className="wrap py-16">
@@ -79,7 +74,7 @@ export default function Page() {
         </div>
         <div className="mt-10 flex flex-wrap gap-3">
           <Link href="/organisateur" className="btn">Préparer le QR code de mon événement</Link>
-          <Link href="/reserver" className="btn btn-f">Voir les dates libres</Link>
+          <Link href="/devis?type=prestation" className="btn btn-f">Demander mon devis</Link>
         </div>
       </section>
       <section className="bg-anthracite py-16">

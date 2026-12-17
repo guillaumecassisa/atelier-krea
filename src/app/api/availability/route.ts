@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { addDays, dayStatus, type DayLoad } from "@/lib/availability";
+import { BOOKED_DATES } from "@/lib/booked-dates";
 import { loadPricingContext } from "@/lib/server/catalog";
 import { hasSupabase } from "@/lib/server/env";
 import { adminDb } from "@/lib/server/supabase";
@@ -30,6 +31,6 @@ export async function GET(req: Request) {
   }
   return NextResponse.json({
     demo: ctx.demo,
-    days: loads.map((l) => ({ day: l.day, status: dayStatus(l, { today, minLeadDays: ctx.settings.minLeadDays }) })),
+    days: loads.map((l) => ({ day: l.day, status: BOOKED_DATES.includes(l.day) ? "complet" : dayStatus(l, { today, minLeadDays: ctx.settings.minLeadDays }) })),
   });
 }

@@ -21,42 +21,26 @@ export type Landing = {
 export const LANDINGS: Landing[] = [
   {
     slug: "mariages",
-    title: "Cadeaux invités mariage personnalisés et gravure en direct",
-    description: "Cadeaux d'invités gravés à leur prénom, à commander dès 1 pièce ou gravés en direct pendant votre mariage en Provence. Aperçu en ligne et prix affichés.",
-    h1: "Cadeaux invités de mariage, gravés à leur prénom",
-    intro: "Porte-clés en bois, décapsuleurs en cuir : chaque invité repart avec un objet utile, gravé à son prénom et au design de votre mariage. Vous pouvez les commander à l'avance, ou faire venir l'atelier pour les graver en direct pendant le cocktail.",
+    title: "Mariages et événements : cadeaux invités gravés et gravure en direct",
+    description: "Mariage, baptême, anniversaire, séminaire : objets gravés au prénom de vos invités, à commander dès 1 pièce ou gravés en direct pendant votre événement en Provence.",
+    h1: "Mariages et événements",
+    intro: "Mariage, fiançailles, baptême, anniversaire, séminaire ou soirée d'entreprise : chaque invité repart avec un objet utile, gravé à son prénom et au design de votre événement. Vous pouvez les commander à l'avance, ou faire venir l'atelier pour les graver en direct sous les yeux de vos invités.",
     sections: [
       { h2: "Un cadeau d'invité original et utile", text: "Un porte-clés ou un décapsuleur sert tous les jours : votre date et vos prénoms restent sous les yeux de vos proches bien après la fête. Vous choisissez le motif, l'écriture et les informations gravées ; chaque invité y ajoute son prénom." },
       { h2: "Commandés à l'avance ou gravés le jour J", text: "Commandez dès une pièce dans le catalogue, avec un aperçu de la gravure sur la photo du produit. Ou réservez la gravure en direct : l'atelier s'installe sur une table, chaque invité donne son prénom et repart avec son objet, gravé devant lui." },
-      { h2: "Un design assorti à votre décoration", text: "Initiales, alliances, montagne, cœur ou dessin fourni par vos soins : le design est choisi par les mariés et validé avant la gravure. Le même motif peut se retrouver sur l'ensemble de vos objets." },
+      { h2: "Un design assorti à votre événement", text: "Initiales, alliances, montagne, cœur, logo ou dessin fourni par vos soins : le design est choisi par les organisateurs et validé avant la gravure." },
+      { h2: "Pour les entreprises", text: "Séminaires, soirées de fin d'année, lancements, salons : le logo de l'entreprise sur un objet utile, et une animation qui rassemble les participants autour de la machine." },
+      { h2: "Pour les fêtes de famille", text: "Baptêmes, anniversaires, fiançailles, anniversaires de mariage : un prénom, une date et un motif suffisent pour faire d'un objet simple un souvenir que l'on garde." },
     ],
     products: ["porte-cles-bois", "porte-cles-bois-languette", "decapsuleur-cuir"],
     onSite: true,
     faq: [
       { q: "Combien de cadeaux d'invités faut-il prévoir ?", a: "En général un par invité adulte, ou un par couple. Les prix baissent par paliers à partir de 10 et de 30 pièces ; au-delà de 50, nous établissons un devis." },
       { q: "Peut-on voir le rendu avant de commander ?", a: "Oui : la fiche de chaque produit affiche la gravure en direct sur la photo quand vous tapez un prénom. Le rendu définitif vous est envoyé pour validation avant la gravure." },
+      { q: "Quels types d'événements couvrez-vous ?", a: "Mariages, fiançailles, baptêmes, naissances, anniversaires, enterrements de vie de jeune fille, séminaires, soirées et cadeaux d'entreprise." },
       { q: "La gravure en direct remplace-t-elle les cadeaux commandés ?", a: "Elle peut les remplacer, ou les compléter : par exemple des marque-places commandés à l'avance et des porte-clés gravés en direct pendant le cocktail." },
     ],
     related: ["cadeau-invite-bapteme", "cadeau-invite-anniversaire", "porte-cle-personnalise"],
-  },
-  {
-    slug: "evenements",
-    title: "Objets personnalisés pour vos événements : baptême, anniversaire, entreprise",
-    description: "Objets gravés pour baptêmes, anniversaires, séminaires et soirées d'entreprise en Provence : à commander ou à graver en direct devant vos invités.",
-    h1: "Des objets gravés pour tous vos événements",
-    intro: "Mariage, anniversaire, baptême, séminaire ou soirée d'entreprise : l'atelier personnalise des objets à votre image, livrés avant l'événement ou gravés en direct sur place.",
-    sections: [
-      { h2: "Pour les fêtes de famille", text: "Baptêmes, anniversaires, fiançailles, anniversaires de mariage : un prénom, une date et un motif suffisent pour faire d'un objet simple un souvenir que l'on garde." },
-      { h2: "Pour les entreprises", text: "Séminaires, soirées de fin d'année, lancements de produit, salons : le logo de l'entreprise sur un objet utile, et une animation qui rassemble les participants autour de la machine." },
-      { h2: "Une animation qui crée du lien", text: "La gravure en direct attire naturellement les invités : chacun choisit son prénom, regarde le laser travailler et repart avec un objet unique." },
-    ],
-    products: ["porte-cles-bois", "decapsuleur-cuir", "porte-cles-bois-languette"],
-    onSite: true,
-    faq: [
-      { q: "Quels types d'événements couvrez-vous ?", a: "Mariages, fiançailles, baptêmes, naissances, anniversaires, enterrements de vie de jeune fille, séminaires, soirées et cadeaux d'entreprise." },
-      { q: "Pouvez-vous graver notre logo ?", a: "Oui. Envoyez-le depuis la fiche produit pour voir l'aperçu ; nous préparons ensuite un fichier de gravure que vous validez." },
-    ],
-    related: ["mariages", "animation-seminaire-entreprise", "cadeau-invite-anniversaire"],
   },
   {
     slug: "cadeau-invite-bapteme",
@@ -91,7 +75,7 @@ export const LANDINGS: Landing[] = [
     faq: [
       { q: "Peut-on mélanger plusieurs objets ?", a: "Oui, chaque produit se commande séparément ; les paliers de prix s'appliquent produit par produit." },
     ],
-    related: ["evenements", "decapsuleur-personnalise", "mariages"],
+    related: ["mariages", "decapsuleur-personnalise", "cadeau-invite-bapteme"],
   },
   {
     slug: "animation-seminaire-entreprise",
@@ -110,7 +94,7 @@ export const LANDINGS: Landing[] = [
       { q: "Combien de participants pouvez-vous graver ?", a: "Cela dépend de l'objet et du motif. La durée de présence est ajustée au nombre de participants lors du devis." },
       { q: "Peut-on commander les objets sans l'animation ?", a: "Oui : tous les objets gravables sur place sont aussi vendus au catalogue, livrés avant votre événement." },
     ],
-    related: ["evenements", "decapsuleur-personnalise", "porte-cle-personnalise"],
+    related: ["mariages", "decapsuleur-personnalise", "porte-cle-personnalise"],
   },
   {
     slug: "porte-cle-personnalise",

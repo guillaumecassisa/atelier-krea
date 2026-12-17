@@ -38,8 +38,8 @@ export default function Home() {
           Mariage, anniversaire, baptême, séminaire ou événement d&apos;entreprise : l&apos;atelier vient avec sa machine et grave sur place un objet personnalisé pour chacun de vos invités.
         </p>
         <div className="col-span-2 flex flex-wrap gap-3 self-start md:col-span-1 md:col-start-1 md:row-start-3">
-          <Link href="/reserver" className="btn btn-f">Voir les dates libres</Link>
-          <Link href="/gravure-en-direct" className="btn">Estimer ma prestation</Link>
+          <Link href="/devis" className="btn btn-f">Demander un devis</Link>
+          <Link href="/gravure-en-direct" className="btn">La gravure en direct</Link>
         </div>
       </section>
 
@@ -81,7 +81,7 @@ export default function Home() {
           <p className="mt-8 max-w-[60ch] font-serif text-[clamp(26px,3.2vw,40px)] leading-[1.3] text-white/90">
             {OCCASIONS.map((o, i) => (
               <span key={o}>
-                <Link href="/evenements" className="hover:text-neon">{o}</Link>
+                <Link href="/mariages" className="hover:text-neon">{o}</Link>
                 {i < OCCASIONS.length - 1 && <span className="text-gris">, </span>}
               </span>
             ))}
