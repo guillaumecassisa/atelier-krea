@@ -42,7 +42,7 @@ const NAV = [
   ["/evenements", "Événements"],
   ["/catalogue", "Catalogue"],
   ["/realisations", "Réalisations"],
-  ["/contact", "Contact"],
+  ["/contact", "Demande de devis"],
 ] as const;
 
 const MORE = [

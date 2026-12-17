@@ -39,16 +39,12 @@ export const checkoutSchema = z.object({
   bookingId: z.string().uuid().optional(),
 });
 
+/** Demande de devis volontairement courte : lieu, date, nombre de personnes, message, et un moyen de répondre. */
 export const contactSchema = z.object({
-  lastName: z.string().min(1).max(80),
-  firstName: z.string().min(1).max(80),
-  email: z.string().email(),
-  phone: z.string().max(30).optional(),
-  eventType: z.string().max(60).optional(),
-  eventDate: z.string().optional(),
-  venue: z.string().max(200).optional(),
-  guests: z.coerce.number().int().positive().optional(),
-  budget: z.string().max(60).optional(),
-  products: z.string().max(500).optional(),
+  venue: z.string().trim().min(1).max(200),
+  eventDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  guests: z.coerce.number().int().positive().max(5000),
   message: z.string().max(5000).optional(),
+  contact: z.string().trim().min(5).max(120), // e-mail ou téléphone
+  products: z.string().max(1000).optional(), // sélection du devis en cours, jointe automatiquement
 });

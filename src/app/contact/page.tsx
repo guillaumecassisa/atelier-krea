@@ -2,17 +2,15 @@ import type { Metadata } from "next";
 import { ContactForm } from "@/components/contact-form";
 import { LiveDuration } from "@/components/live-duration";
 
-export const metadata: Metadata = { title: "Contact", description: "Parlez-nous de votre événement : gravure en direct, créations gravées, devis." };
+export const metadata: Metadata = { title: "Demande de devis", description: "Demandez votre devis en quelques secondes : lieu, date et nombre de personnes suffisent." };
 
 export default function Page() {
   return (
     <section className="wrap py-16">
-      <h1 className="text-[clamp(40px,5.6vw,64px)] font-normal">Contact</h1>
-      <p className="mb-8 mt-3 max-w-[64ch] text-muted">
-        Téléphone, WhatsApp, Instagram et Facebook s&apos;afficheront ici dès que les coordonnées réelles seront renseignées.
-      </p>
-      <LiveDuration className="mb-10 max-w-xl" />
+      <h1 className="text-[clamp(40px,5.6vw,64px)] font-normal">Demande de devis</h1>
+      <p className="mb-10 mt-3 max-w-[56ch] text-muted">Le lieu, la date et le nombre de personnes suffisent : nous vous répondons avec un devis.</p>
       <ContactForm />
+      <LiveDuration className="mt-14 max-w-xl" />
     </section>
   );
 }
