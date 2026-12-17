@@ -79,7 +79,8 @@ export function QuoteRequest({ products, service, settings }: { products: Catalo
     if (!p || guests < 1) return null;
     const items = tierLine(p, guests, true);
     const base = priceOnSite({ ...service, items: [{ id: p.id, name: p.name, unitCents: items.unitHtCents }] }, { serviceId: service.id, hours, guests, itemId: p.id, distanceKm: km ?? 0 });
-    const total = base.forfaitCents + base.extraHoursCents + items.totalHtCents + (km !== null ? base.travelCents : 0);
+    // Le déplacement n'est pas affiché au client : il est chiffré dans le devis
+    const total = base.forfaitCents + base.extraHoursCents + items.totalHtCents;
     return { p, items, base, total };
   }, [onSite, itemId, guests, service, hours, km]);
 
@@ -114,7 +115,8 @@ export function QuoteRequest({ products, service, settings }: { products: Catalo
             "Nombre d'invités": String(guests),
             "Objet gravé": `${prestation.p.name} à ${formatEur(prestation.items.unitHtCents)} pièce`,
             "Durée de présence": `${hours} h`,
-            "Estimation affichée": `${formatEur(prestation.total)} (forfait ${formatEur(prestation.base.forfaitCents)}, objets ${formatEur(prestation.items.totalHtCents)}, heures sup. ${formatEur(prestation.base.extraHoursCents)}, déplacement ${km !== null ? formatEur(prestation.base.travelCents) : "à calculer"})`,
+            "Estimation affichée (hors déplacement)": `${formatEur(prestation.total)} (forfait ${formatEur(prestation.base.forfaitCents)}, objets ${formatEur(prestation.items.totalHtCents)}, heures sup. ${formatEur(prestation.base.extraHoursCents)})`,
+            "Déplacement (non affiché au client)": km !== null ? `${formatEur(prestation.base.travelCents)} (${km * 2} km aller-retour)` : "à calculer",
           }
         : {
             Demande: "Commande catalogue",
@@ -192,12 +194,7 @@ export function QuoteRequest({ products, service, settings }: { products: Catalo
               </label>
             </div>
             {geoMsg && <p className="-mt-3 text-sm text-muted">{geoMsg}</p>}
-            {km !== null && (
-              <p className="-mt-3 text-sm text-muted">
-                À <b className="text-white">{km} km</b> de l&apos;atelier, environ <b className="text-white">{formatDuration(travelMinutes(km))}</b> de route.
-              </p>
-            )}
-            <label><span className={label}>Lieu de réception (facultatif)</span><input className="field" value={venue} maxLength={120} onChange={(e) => setVenue(e.target.value)} placeholder="Nom du domaine, de la salle…" /></label>
+            <label><span className={label}>Lieu de réception</span><input className="field" value={venue} maxLength={120} onChange={(e) => setVenue(e.target.value)} required placeholder="Nom du domaine, de la salle…" /></label>
             <div className="grid gap-4 sm:grid-cols-2">
               <label><span className={label}>Nombre d&apos;invités</span><input className="field" type="number" min={1} max={2000} value={guests} onChange={(e) => setGuests(Math.max(1, Math.floor(+e.target.value || 1)))} required /></label>
               <label><span className={label}>Durée de présence (heures)</span><input className="field" type="number" min={1} max={12} step={0.5} value={hours} onChange={(e) => setHours(Math.max(1, +e.target.value || service.includedHours))} /></label>
@@ -241,10 +238,10 @@ export function QuoteRequest({ products, service, settings }: { products: Catalo
             {row(`Forfait ${service.includedHours} h de présence`, formatEur(prestation.base.forfaitCents))}
             {prestation.base.extraHoursCents > 0 && row("Heures supplémentaires", formatEur(prestation.base.extraHoursCents))}
             {row(`${guests} × ${prestation.p.name.toLowerCase()} à ${formatEur(prestation.items.unitHtCents)}`, formatEur(prestation.items.totalHtCents))}
-            {row(km !== null ? `Déplacement ${km * 2} km aller-retour` : "Déplacement", km !== null ? formatEur(prestation.base.travelCents) : "code postal")}
-            <div className="mt-2 flex items-baseline justify-between border-t border-gris pt-3"><span className="text-muted">Total</span><span className="font-serif text-[40px]">{formatEur(prestation.total)}</span></div>
+            {row("Déplacement", "dans le devis")}
+            <div className="mt-2 flex items-baseline justify-between border-t border-gris pt-3"><span className="text-muted">Total hors déplacement</span><span className="font-serif text-[40px]">{formatEur(prestation.total)}</span></div>
             {row("Acompte à la réservation", formatEur(deposit(prestation.total)))}
-            <p className="mt-2 text-[13px] text-muted">Prix dégressif des objets selon le nombre d&apos;invités. Déplacement : {formatEur(service.perKmCents)} par km parcouru.</p>
+            <p className="mt-2 text-[13px] text-muted">Prix dégressif des objets selon le nombre d&apos;invités. Le déplacement est précisé dans le devis.</p>
           </>
         ) : (
           <>
