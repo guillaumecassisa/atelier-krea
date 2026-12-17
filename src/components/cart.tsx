@@ -28,7 +28,9 @@ type Delivery = "colissimo" | "retrait";
 const describe = (i: CartItem) =>
   [i.personalization.text, i.personalization.line2].filter(Boolean).join(" / ") +
   (i.personalization.motif && i.personalization.motif !== "aucun" ? `, motif ${i.personalization.motif}` : "") +
-  (i.personalization.logoName ? `, logo ${i.personalization.logoName}` : "");
+  (i.personalization.logoName ? `, logo ${i.personalization.logoName}` : "") +
+  (i.personalization.size && i.personalization.size !== 100 ? `, taille ${i.personalization.size} %` : "") +
+  (i.personalization.moved ? ", position ajustée" : "");
 
 export function Cart({ products }: { products: CatalogProduct[] }) {
   const items = useSyncExternalStore(subscribe, snapshot, () => EMPTY);

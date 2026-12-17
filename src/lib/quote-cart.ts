@@ -5,7 +5,7 @@ export type CartItem = {
   productId: string;
   name: string;
   quantity: number;
-  personalization: { text: string; line2: string; font: string; motif?: string; logoName: string | null };
+  personalization: { text: string; line2: string; font: string; motif?: string; logoName: string | null; size?: number; moved?: boolean };
 };
 
 const KEY = "krea-devis-v1";

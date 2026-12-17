@@ -6,7 +6,7 @@ import { formatEur, priceLine, PricingError, VAT_EXEMPT_MENTION } from "@/lib/pr
 import type { CatalogProduct, EngraveZone, ProductImage } from "@/lib/catalog-data";
 import { addToQuote } from "@/lib/quote-cart";
 import { MOTIFS, MotifSvg, type MotifId } from "@/lib/motifs";
-import { DEFAULT_DESIGN, EngraveOverlay, FONTS, type FontId } from "@/components/engrave-preview";
+import { DEFAULT_DESIGN, EngraveOverlay, FONTS, NO_ADJUST, type EngraveAdjust, type FontId } from "@/components/engrave-preview";
 
 
 type Props = { product: CatalogProduct; rows: { label: string; unitCents: number | null }[] };
@@ -20,6 +20,8 @@ export function ProductConfigurator({ product, rows }: Props) {
   const [qty, setQty] = useState(product.minQuantity);
   const [slide, setSlide] = useState(0);
   const [msg, setMsg] = useState("");
+  const [adjust, setAdjust] = useState<EngraveAdjust>(NO_ADJUST);
+  const drag = useRef<{ mode: "move" | "size"; x: number; y: number; start: EngraveAdjust; w: number; h: number } | null>(null);
   const track = useRef<HTMLDivElement>(null);
   const gallery = useRef<HTMLDivElement>(null);
   const [galleryVisible, setGalleryVisible] = useState(true);
@@ -44,7 +46,47 @@ export function ProductConfigurator({ product, rows }: Props) {
   }, [product, qty]);
 
   const zoomImg = product.images.find((im) => im.zone);
-  const engraving = (zone: EngraveZone) => <EngraveOverlay zone={zone} design={{ text, line2, font, motif, logoUrl: logo?.url }} />;
+  const engraving = (zone: EngraveZone) => <EngraveOverlay zone={zone} design={{ text, line2, font, motif, logoUrl: logo?.url }} adjust={adjust} />;
+  const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
+
+  // Déplacer la gravure à la souris ou au doigt, l'agrandir par la poignée
+  function startDrag(e: React.PointerEvent, mode: "move" | "size") {
+    const box = (e.currentTarget as HTMLElement).closest("[data-photo]")?.getBoundingClientRect();
+    if (!box) return;
+    e.preventDefault();
+    e.stopPropagation();
+    (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+    drag.current = { mode, x: e.clientX, y: e.clientY, start: adjust, w: box.width, h: box.height };
+  }
+  function onDrag(e: React.PointerEvent, zone: EngraveZone) {
+    const d = drag.current;
+    if (!d) return;
+    const mx = ((e.clientX - d.x) / d.w) * 100;
+    const my = ((e.clientY - d.y) / d.h) * 100;
+    if (d.mode === "move") setAdjust({ ...d.start, dx: clamp(d.start.dx + mx, -zone.x - zone.w / 3, 100 - zone.x - (zone.w * 2) / 3), dy: clamp(d.start.dy + my, -zone.y - zone.h / 3, 100 - zone.y - (zone.h * 2) / 3) });
+    else setAdjust({ ...d.start, scale: clamp(d.start.scale + (mx / zone.w + my / zone.h), 0.5, 2) });
+  }
+  const handles = (zone: EngraveZone) => (
+    <div
+      className="absolute cursor-move touch-none rounded-sm outline-1 outline-dashed outline-neon/0 hover:outline-neon/70"
+      style={{ left: `${zone.x + adjust.dx}%`, top: `${zone.y + adjust.dy}%`, width: `${zone.w}%`, height: `${zone.h}%`, transform: `scale(${adjust.scale})` }}
+      onPointerDown={(e) => startDrag(e, "move")}
+      onPointerMove={(e) => onDrag(e, zone)}
+      onPointerUp={() => (drag.current = null)}
+      onPointerCancel={() => (drag.current = null)}
+      role="application"
+      aria-label="Gravure : faites-la glisser pour la placer"
+    >
+      <span
+        className="absolute -right-3 -bottom-3 size-6 cursor-nwse-resize touch-none rounded-full border-2 border-noir bg-neon shadow"
+        style={{ transform: `scale(${1 / adjust.scale})` }}
+        onPointerDown={(e) => startDrag(e, "size")}
+        onPointerMove={(e) => onDrag(e, zone)}
+        onPointerUp={() => (drag.current = null)}
+        aria-hidden
+      />
+    </div>
+  );
 
   const go = (i: number) => {
     const n = Math.max(0, Math.min(product.images.length - 1, i));
@@ -61,7 +103,7 @@ export function ProductConfigurator({ product, rows }: Props) {
 
   function add() {
     if (typeof price === "string" || !price) return;
-    addToQuote({ productId: product.id, name: product.name, quantity: qty, personalization: { text, line2, font, motif, logoName: logo?.name ?? null } });
+    addToQuote({ productId: product.id, name: product.name, quantity: qty, personalization: { text, line2, font, motif, logoName: logo?.name ?? null, size: Math.round(adjust.scale * 100), moved: adjust.dx !== 0 || adjust.dy !== 0 } });
     setMsg("Ajouté au panier.");
   }
 
@@ -78,9 +120,10 @@ export function ProductConfigurator({ product, rows }: Props) {
         >
           {product.images.map((img, i) => (
             <figure key={img.src} className="m-0 flex w-full min-w-0 flex-none snap-start justify-center">
-              <div className="relative w-fit">
+              <div className="relative w-fit" data-photo>
               <Image src={img.src} alt={img.alt} width={img.width} height={img.height} priority={i === 0} sizes="(min-width: 768px) 50vw, 100vw" className="block h-auto max-h-[62svh] w-auto md:max-h-[78svh]" />
               {img.zone && engraving(img.zone)}
+              {img.zone && handles(img.zone)}
               </div>
             </figure>
           ))}
@@ -172,6 +215,14 @@ export function ProductConfigurator({ product, rows }: Props) {
               </div>
             </div>
           )}
+          <div>
+            <div className="mb-1.5 flex items-baseline justify-between gap-4">
+              <span className="text-sm text-muted">Taille de la gravure : {Math.round(adjust.scale * 100)} %</span>
+              {(adjust.dx !== 0 || adjust.dy !== 0 || adjust.scale !== 1) && <button type="button" className="link text-sm" onClick={() => setAdjust(NO_ADJUST)}>Recentrer</button>}
+            </div>
+            <input type="range" min={50} max={200} step={5} value={Math.round(adjust.scale * 100)} onChange={(e) => setAdjust((a) => ({ ...a, scale: +e.target.value / 100 }))} className="w-full accent-[#E5F0FF]" aria-label="Taille de la gravure" />
+            <p className="mt-1 text-[13px] text-muted">Faites glisser la gravure sur la photo pour la placer, et tirez le point rond pour l&apos;agrandir.</p>
+          </div>
           <label>
             <span className="mb-1.5 block text-sm text-muted">Quantité</span>
             <input className="field max-w-40" type="number" min={product.minQuantity} value={qty} onChange={(e) => setQty(Math.max(1, Math.floor(+e.target.value || 1)))} />
