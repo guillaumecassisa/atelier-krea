@@ -22,6 +22,8 @@ const snapshot = () => {
   return cache.items;
 };
 const EMPTY: CartItem[] = [];
+const SHIPPING_CENTS = 790; // Colissimo, tarif de départ
+type Delivery = "colissimo" | "retrait";
 
 const describe = (i: CartItem) =>
   [i.personalization.text, i.personalization.line2].filter(Boolean).join(" / ") +
@@ -32,6 +34,8 @@ export function Cart({ products }: { products: CatalogProduct[] }) {
   const items = useSyncExternalStore(subscribe, snapshot, () => EMPTY);
   const [client, setClient] = useState({ nom: "", prenom: "", tel: "", email: "", adresse: "", date: "", message: "" });
   const setC = (k: keyof typeof client) => (e: { target: { value: string } }) => setClient((c) => ({ ...c, [k]: e.target.value }));
+  const [delivery, setDelivery] = useState<Delivery>("colissimo");
+  const shipping = delivery === "colissimo" ? SHIPPING_CENTS : 0;
   const [state, setState] = useState<{ ok?: boolean; msg?: string; busy?: boolean }>({});
 
   // Le prix dégressif se calcule sur la quantité totale d'un même objet dans le panier
@@ -62,12 +66,13 @@ export function Cart({ products }: { products: CatalogProduct[] }) {
       _replyto: client.email,
       Demande: "Commande catalogue (panier)",
       Objets: priced.rows.map((r) => `${r.i.quantity} × ${r.p.name}${describe(r.i) ? ` (${describe(r.i)})` : ""} : ${r.onQuote ? "sur devis" : formatEur(r.total)}`).join(" ; "),
-      Total: `${formatEur(priced.total)}${priced.anyQuote ? " + lignes sur devis" : ""}`,
+      Livraison: delivery === "colissimo" ? `Colissimo, à partir de ${formatEur(SHIPPING_CENTS)}` : "Retrait sur place à Mallemort",
+      Total: `${formatEur(priced.total + shipping)}${priced.anyQuote ? " + lignes sur devis" : ""}`,
       "Date de l'événement": client.date ? new Date(client.date + "T12:00").toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" }) : "non précisée",
       Client: `${client.prenom} ${client.nom}`,
       Téléphone: client.tel,
       "E-mail": client.email,
-      "Adresse de livraison et de facturation": client.adresse,
+      Adresse: client.adresse,
       Message: client.message || "(aucun)",
       _honey: "",
     };
@@ -108,6 +113,18 @@ export function Cart({ products }: { products: CatalogProduct[] }) {
         </ul>
         <Link href="/catalogue" className="link text-sm text-muted">Ajouter un autre objet</Link>
 
+        <fieldset>
+          <legend className="mb-3 font-serif text-[24px]">Livraison</legend>
+          <div className="grid gap-2 sm:grid-cols-2">
+            {([["colissimo", "Colissimo", `À partir de ${formatEur(SHIPPING_CENTS)}, à domicile`], ["retrait", "Retrait sur place", "Gratuit, à l'atelier de Mallemort"]] as const).map(([v, t, d]) => (
+              <button key={v} type="button" onClick={() => setDelivery(v)} aria-pressed={delivery === v} className={`rounded-md border p-4 text-left ${delivery === v ? "border-neon bg-white/5" : "border-gris"}`}>
+                <span className="block font-serif text-[22px] leading-tight">{t}</span>
+                <span className="mt-1 block text-[13px] text-muted">{d}</span>
+              </button>
+            ))}
+          </div>
+        </fieldset>
+
         <fieldset className="grid gap-4">
           <legend className="mb-3 font-serif text-[24px]">Vos coordonnées</legend>
           <div className="grid gap-4 sm:grid-cols-2">
@@ -116,7 +133,7 @@ export function Cart({ products }: { products: CatalogProduct[] }) {
             <label><span className={label}>Téléphone</span><input className="field" type="tel" value={client.tel} maxLength={20} onChange={setC("tel")} required autoComplete="tel" /></label>
             <label><span className={label}>E-mail</span><input className="field" type="email" value={client.email} maxLength={120} onChange={setC("email")} required autoComplete="email" /></label>
           </div>
-          <label><span className={label}>Adresse de livraison et de facturation</span><textarea className="field" rows={2} value={client.adresse} maxLength={240} onChange={setC("adresse")} required autoComplete="street-address" placeholder="Numéro, rue, code postal, ville" /></label>
+          <label><span className={label}>{delivery === "colissimo" ? "Adresse de livraison et de facturation" : "Adresse de facturation"}</span><textarea className="field" rows={2} value={client.adresse} maxLength={240} onChange={setC("adresse")} required autoComplete="street-address" placeholder="Numéro, rue, code postal, ville" /></label>
           <label><span className={label}>Date de l&apos;événement (facultatif)</span><input className="field" type="date" value={client.date} onChange={setC("date")} /></label>
           <label><span className={label}>Message (facultatif)</span><textarea className="field" rows={3} value={client.message} maxLength={1000} onChange={setC("message")} /></label>
         </fieldset>
@@ -127,7 +144,9 @@ export function Cart({ products }: { products: CatalogProduct[] }) {
         {priced.rows.map((r, k) => (
           <div key={k} className="flex justify-between gap-4 py-1 text-muted"><span>{r.i.quantity} × {r.p.name}</span><b className="text-right font-semibold text-white">{r.onQuote ? "sur devis" : formatEur(r.total)}</b></div>
         ))}
-        <div className="mt-2 flex items-baseline justify-between border-t border-gris pt-3"><span className="text-muted">Total</span><span className="font-serif text-[40px]">{formatEur(priced.total)}</span></div>
+        <div className="flex justify-between gap-4 py-1 text-muted"><span>{delivery === "colissimo" ? "Livraison Colissimo" : "Retrait sur place"}</span><b className="text-right font-semibold text-white">{delivery === "colissimo" ? `dès ${formatEur(SHIPPING_CENTS)}` : "gratuit"}</b></div>
+        <div className="mt-2 flex items-baseline justify-between border-t border-gris pt-3"><span className="text-muted">Total</span><span className="font-serif text-[40px]">{formatEur(priced.total + shipping)}</span></div>
+        {delivery === "colissimo" && <p className="text-[13px] text-muted">Frais de port à partir de {formatEur(SHIPPING_CENTS)}, confirmés selon le poids du colis.</p>}
         {priced.anyQuote && <p className="text-sm">À partir de 50 pièces d&apos;un même objet, le prix est établi sur devis.</p>}
         <p className="mt-2 text-[13px] text-muted">Prix nets. {VAT_EXEMPT_MENTION}. Le visuel de gravure vous est envoyé pour validation avant fabrication ; le paiement se fait ensuite par le lien reçu par e-mail.</p>
         <button className="btn btn-f mt-5 w-full" disabled={state.busy}>{state.busy ? "Envoi…" : "Passer la commande"}</button>
