@@ -40,26 +40,13 @@ export const metadata: Metadata = {
 const NAV = [
   ["/gravure-en-direct", "Gravure en direct"],
   ["/catalogue", "Catalogue"],
-  ["/devis", "Demande de devis"],
-] as const;
-
-const MORE = [
-  ["/designs", "Nos designs"],
-  ["/sur-mesure", "Création sur mesure"],
-  ["/a-propos", "À propos"],
-  ["/espace-client", "Mon espace client"],
 ] as const;
 
 const LEGAL = [
   ["/mentions-legales", "Mentions légales"],
-  ["/cgv", "CGV"],
+  ["/cgv", "Conditions générales de vente"],
   ["/confidentialite", "Confidentialité"],
   ["/cookies", "Cookies"],
-  ["/conditions-reservation", "Réservation"],
-  ["/conditions-annulation", "Annulation"],
-  ["/modalites-paiement", "Paiement"],
-  ["/conditions-livraison", "Livraison"],
-  ["/conditions-personnalisation", "Personnalisation"],
 ] as const;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -76,7 +63,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               ))}
             </nav>
             <div className="ml-auto flex gap-2">
-              <Link href="/espace-client" className="hidden min-h-10 items-center px-2 text-sm text-muted hover:text-white xl:inline-flex">Mon espace</Link>
               <CartLink className="btn min-h-10 px-4 text-sm" />
               <Link href="/devis" className="btn btn-f min-h-10 px-4 text-sm">Réserver ma date</Link>
             </div>
@@ -91,7 +77,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <p className="mt-2 text-[13px]">Tous les prix sont nets. TVA non applicable, art. 293 B du CGI.</p>
             </div>
             <nav className="flex flex-col gap-2" aria-label="Plan du site">
-              {MORE.map(([href, label]) => <Link key={href} href={href} className="hover:text-white">{label}</Link>)}
+              {NAV.map(([href, label]) => <Link key={href} href={href} className="hover:text-white">{label}</Link>)}
+              <Link href="/devis" className="hover:text-white">Demande de devis</Link>
+              <Link href="/panier" className="hover:text-white">Panier</Link>
             </nav>
             <nav className="flex flex-col gap-2" aria-label="Idées cadeaux">
               {LANDINGS.map((l) => <Link key={l.slug} href={`/${l.slug}`} className="hover:text-white">{l.h1.replace(/,.*$/, "")}</Link>)}

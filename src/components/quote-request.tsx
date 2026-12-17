@@ -177,10 +177,9 @@ export function QuoteRequest({ products, service, settings }: { products: Catalo
             {row("Déplacement", "dans le devis")}
             <div className="mt-2 flex items-baseline justify-between border-t border-gris pt-3"><span className="text-muted">Total hors déplacement</span><span className="font-serif text-[40px]">{formatEur(prestation.total)}</span></div>
             {row("Acompte à la réservation", formatEur(deposit(prestation.total)))}
-            <p className="mt-2 text-[13px] text-muted">Prix dégressif des objets selon le nombre d&apos;invités. Le déplacement est précisé dans le devis.</p>
           </>
         ) : null}
-        <p className="mt-2 text-[13px] text-muted">{VAT_EXEMPT_MENTION}. Estimation indicative, confirmée dans votre devis. La date n&apos;est réservée qu&apos;après acompte.</p>
+        <p className="mt-2 text-[13px] text-muted">Prix nets, dégressifs selon le nombre d&apos;invités. {VAT_EXEMPT_MENTION}. Estimation indicative, confirmée dans votre devis ; la date est réservée à l&apos;encaissement de l&apos;acompte.</p>
         <button className="btn btn-f mt-5 w-full" disabled={state.busy}>{state.busy ? "Envoi…" : "Demander mon devis et réserver la date"}</button>
         {state.msg && <p role="status" className={`mt-3 ${state.ok ? "text-neon" : "text-muted"}`}>{state.msg}</p>}
       </div>

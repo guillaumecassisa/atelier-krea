@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import Link from "next/link";
 import { QuoteRequest } from "@/components/quote-request";
 import { catalog } from "@/lib/catalog-data";
 import { loadPricingContext } from "@/lib/server/catalog";
@@ -21,7 +22,7 @@ export default function Page() {
     <section className="wrap py-14">
       <h1 className="text-[clamp(40px,5.6vw,64px)] font-normal">Demande de devis</h1>
       <p className="mb-10 mt-3 max-w-[60ch] text-muted">
-        Choisissez votre date et indiquez le lieu et le nombre d&apos;invités : l&apos;estimation se calcule au fur et à mesure, et nous vous répondons avec un devis. Pour commander des objets, passez par le catalogue et le panier. Vous pouvez aussi écrire à{" "}
+        Gravure en direct pendant votre événement : choisissez la date, indiquez le lieu et le nombre d&apos;invités, l&apos;estimation s&apos;affiche aussitôt. Pour acheter des objets sans prestation, passez par le <Link href="/catalogue" className="link text-white">catalogue</Link>. Une question ? Écrivez à{" "}
         <a href={`mailto:${CONTACT_EMAIL}`} className="link text-white">{CONTACT_EMAIL}</a>.
       </p>
       <Suspense fallback={<p className="text-muted">Chargement…</p>}>

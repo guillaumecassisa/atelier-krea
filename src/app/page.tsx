@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { demoOnSite } from "@/lib/demo-data";
 import { formatEur } from "@/lib/pricing";
+import { catalog } from "@/lib/catalog-data";
 
 const OCCASIONS = ["Mariage", "Fiançailles", "Anniversaire", "Baptême", "Naissance", "Baby shower", "Enterrement de vie de jeune fille", "Anniversaire de mariage", "Séminaire et soirée d'entreprise", "Cérémonie privée", "Fête de fin d'année"];
 
@@ -14,9 +15,9 @@ const STEPS = [
 
 const FAQ = [
   ["De quoi avez-vous besoin sur place ?", "Un emplacement abrité, une table et une prise électrique. On confirme les détails avec vous et le lieu avant l'événement."],
-  ["Combien de temps prend une gravure ?", "Cela dépend de l'objet et du motif. La durée de présence est calculée avec vous selon le nombre d'invités."],
+  ["Combien de temps dure la prestation ?", "En général 3 heures sur place : 1 heure de préparation, puis 2 heures de gravure pour vos invités. La durée s'ajuste avec vous selon votre événement."],
   ["Quand ma date est-elle confirmée ?", "Après acceptation du devis et des conditions, puis encaissement de l'acompte."],
-  ["Peut-on commander des objets à l'avance ?", "Oui. Panneau de bienvenue, plan de table, marque-places et cadeaux se commandent dans le catalogue et sont remis avant le jour J."],
+  ["Peut-on commander des objets à l'avance ?", "Oui. Les objets du catalogue se commandent en ligne dès une pièce, avec l'aperçu de la gravure, puis sont livrés en Colissimo ou à retirer à l'atelier."],
 ];
 
 export default function Home() {
@@ -45,7 +46,7 @@ export default function Home() {
 
       <section className="border-y border-anthracite py-20">
         <div className="wrap grid gap-12 md:grid-cols-[1fr_2fr]">
-          <h2 className="text-[clamp(32px,4.4vw,48px)]">Le jour J, comment ça se passe</h2>
+          <h2 className="text-[clamp(32px,4.4vw,48px)]">Comment ça se passe</h2>
           <ol className="divide-y divide-anthracite">
             {STEPS.map(([t, d], i) => (
               <li key={t} className="grid grid-cols-[3rem_1fr] gap-2 py-5 first:pt-0">
@@ -68,7 +69,7 @@ export default function Home() {
               <li key={it.id} className="flex items-baseline gap-4 border-b border-anthracite py-4">
                 <Link href={`/catalogue/${it.id}`} className="font-serif text-[28px] hover:text-neon">{it.name}</Link>
                 <span className="flex-1 border-b border-dotted border-gris" aria-hidden />
-                <span className="tabular-nums text-muted">dès {formatEur(it.unitCents)}</span>
+                <span className="tabular-nums text-muted">dès {formatEur(catalog.find((p) => p.id === it.id)?.unitTiers?.at(-1)?.unitCents ?? it.unitCents)}</span>
               </li>
             ))}
           </ul>
@@ -77,7 +78,7 @@ export default function Home() {
 
       <section className="bg-anthracite py-20">
         <div className="wrap">
-          <h2 className="text-[clamp(32px,4.4vw,48px)]">On vient aussi pour</h2>
+          <h2 className="text-[clamp(32px,4.4vw,48px)]">Pour tous vos événements</h2>
           <p className="mt-8 max-w-[60ch] font-serif text-[clamp(26px,3.2vw,40px)] leading-[1.3] text-white/90">
             {OCCASIONS.map((o, i) => (
               <span key={o}>
@@ -91,17 +92,13 @@ export default function Home() {
       </section>
 
       <section className="py-20">
-        <div className="wrap grid gap-12 md:grid-cols-2">
+        <div className="wrap">
           <div>
             <h2 className="text-[clamp(32px,4.4vw,48px)]">Le catalogue</h2>
             <p className="mt-3 max-w-[50ch] text-muted">
-              Porte-clés en bois, décapsuleurs en cuir : commandez-les à l&apos;avance, dès une pièce, avec l&apos;aperçu de la gravure en ligne. Remis ou livrés avant l&apos;événement.
+              Pas de gravure en direct prévue ? Commandez vos objets gravés en ligne, dès une pièce, avec l&apos;aperçu de la gravure. Livrés en Colissimo ou à retirer à l&apos;atelier.
             </p>
             <Link href="/catalogue" className="link mt-5 inline-block">Voir le catalogue</Link>
-          </div>
-          <div>
-            <h2 className="text-[clamp(32px,4.4vw,48px)]">Avis</h2>
-            <p className="mt-3 max-w-[50ch] text-muted">Les avis des clients seront publiés ici après leurs événements, uniquement s&apos;ils sont vérifiés.</p>
           </div>
         </div>
       </section>

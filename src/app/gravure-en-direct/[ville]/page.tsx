@@ -30,7 +30,7 @@ export default async function Page({ params }: PageProps<"/gravure-en-direct/[vi
     { q: "Combien de temps dure la prestation ?", a: LIVE_DURATION_TEXT },
     { q: "De quoi avez-vous besoin sur place ?", a: "Un emplacement abrité, une table et une prise électrique. Nous confirmons les détails avec vous et le lieu de réception avant l'événement." },
     { q: "Comment le prix est-il calculé ?", a: `Un forfait de présence de ${formatEur(svc.forfaitCents)} pour ${svc.includedHours} heures en général, puis le prix des objets gravés. La durée s'ajuste avec vous selon l'événement, et le déplacement est précisé dans le devis.` },
-    { q: "Quand ma date est-elle réservée ?", a: "Après acceptation du devis et encaissement de l'acompte. Avant cela, la date est seulement pré-réservée pendant le paiement." },
+    { q: "Quand ma date est-elle réservée ?", a: "Après acceptation du devis et encaissement de l'acompte." },
   ];
 
   return (
@@ -65,7 +65,7 @@ export default async function Page({ params }: PageProps<"/gravure-en-direct/[vi
         </dl>
         <LiveDuration className="mt-8 max-w-xl" />
         <div className="mt-8 flex flex-wrap gap-3">
-          <Link href="/devis?type=prestation" className="btn btn-f">Demander mon devis</Link>
+          <Link href="/devis" className="btn btn-f">Demander mon devis</Link>
           <Link href="/gravure-en-direct" className="btn">Comment ça se passe</Link>
         </div>
       </section>

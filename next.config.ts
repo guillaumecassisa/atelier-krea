@@ -12,6 +12,12 @@ const nextConfig: NextConfig = {
       { source: "/evenements", destination: "/gravure-en-direct", permanent: true },
       { source: "/mariages", destination: "/gravure-en-direct", permanent: true },
       { source: "/realisations", destination: "/", permanent: true },
+      { source: "/designs", destination: "/catalogue", permanent: false },
+      { source: "/sur-mesure", destination: "/devis", permanent: false },
+      { source: "/a-propos", destination: "/", permanent: false },
+      { source: "/espace-client", destination: "/", permanent: false },
+      { source: "/conditions-:sujet", destination: "/cgv", permanent: false },
+      { source: "/modalites-paiement", destination: "/cgv", permanent: false },
     ];
   },
   // Polices lues par le générateur de fichiers SVG de gravure

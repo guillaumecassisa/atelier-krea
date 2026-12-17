@@ -25,7 +25,6 @@ const STAGES = [
     steps: [
       "Chaque invité repart avec son objet, gravé à son prénom et au design de l'événement.",
       "Le solde est réglé selon les conditions de votre devis.",
-      "Avec votre accord, quelques photos peuvent rejoindre nos réalisations.",
     ],
   },
 ];
@@ -50,7 +49,7 @@ export default function Page() {
           <div>
             <h2 className="text-[clamp(32px,5vw,48px)]">Votre devis en une minute</h2>
             <p className="mt-3 max-w-[56ch] text-muted">Indiquez la date, le code postal du lieu et le nombre d&apos;invités : le forfait et le prix des objets s&apos;affichent aussitôt, le déplacement est précisé dans le devis.</p>
-            <Link href="/devis?type=prestation" className="btn btn-f mt-6">Demander mon devis</Link>
+            <Link href="/devis" className="btn btn-f mt-6">Demander mon devis</Link>
           </div>
           <LiveDuration />
         </div>
@@ -73,8 +72,7 @@ export default function Page() {
           ))}
         </div>
         <div className="mt-10 flex flex-wrap gap-3">
-          <Link href="/organisateur" className="btn">Préparer le QR code de mon événement</Link>
-          <Link href="/devis?type=prestation" className="btn btn-f">Demander mon devis</Link>
+          <Link href="/devis" className="btn btn-f">Demander mon devis</Link>
         </div>
       </section>
       <section className="bg-anthracite py-16">
