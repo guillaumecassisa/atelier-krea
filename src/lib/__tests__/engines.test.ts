@@ -71,6 +71,8 @@ describe("disponibilités", () => {
   });
   it("distingue disponible, en attente et complet", () => {
     expect(dayStatus({ day: "2027-06-12", capacity: 1, used: 0, pending: 0 }, { today, minLeadDays: 14 })).toBe("forte_demande");
+    expect(dayStatus({ day: "2027-06-11", capacity: 1, used: 0, pending: 0 }, { today, minLeadDays: 14 })).toBe("forte_demande");
+    expect(dayStatus({ day: "2027-06-13", capacity: 1, used: 0, pending: 0 }, { today, minLeadDays: 14 })).toBe("disponible");
     expect(dayStatus({ day: "2027-02-12", capacity: 1, used: 0, pending: 0 }, { today, minLeadDays: 14 })).toBe("disponible");
     expect(dayStatus({ day: "2027-06-12", capacity: 1, used: 1, pending: 1 }, { today, minLeadDays: 14 })).toBe("en_attente");
     expect(dayStatus({ day: "2027-06-12", capacity: 1, used: 1, pending: 0 }, { today, minLeadDays: 14 })).toBe("complet");

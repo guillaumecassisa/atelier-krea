@@ -31,9 +31,10 @@ export function dayStatus(load: DayLoad, opts: { today: string; minLeadDays: num
   if (free < need) return load.pending > 0 ? "en_attente" : "complet";
   if (load.pending > 0) return "en_attente";
   if (free / load.capacity < 1 && free / load.capacity <= (opts.limitedRatio ?? 0.3)) return "limitee";
-  // Saison des mariages : de mai à septembre, les dates partent vite
+  // Saison des mariages : de mai à septembre, les vendredis et samedis partent vite
   const month = Number(load.day.slice(5, 7));
-  if (month >= 5 && month <= 9) return "forte_demande";
+  const weekday = new Date(load.day + "T12:00:00Z").getUTCDay(); // 5 = vendredi, 6 = samedi
+  if (month >= 5 && month <= 9 && (weekday === 5 || weekday === 6)) return "forte_demande";
   return "disponible";
 }
 
