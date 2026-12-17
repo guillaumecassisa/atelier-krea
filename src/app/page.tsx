@@ -35,7 +35,7 @@ export default function Home() {
           className="col-start-2 row-start-1 -mr-3 h-auto w-[calc(100%+0.75rem)] max-w-none self-center md:mr-0 md:w-full md:max-w-full [filter:drop-shadow(0_0_2px_rgba(229,240,255,.55))_drop-shadow(0_0_10px_rgba(229,240,255,.22))] md:row-span-3 md:[filter:drop-shadow(0_0_3px_rgba(229,240,255,.55))_drop-shadow(0_0_14px_rgba(229,240,255,.22))]"
         />
         <p className="col-span-2 max-w-[46ch] text-lg text-muted md:col-span-1 md:col-start-1 md:row-start-2 md:mt-2">
-          Mariage, anniversaire, baptême, séminaire ou événement d&apos;entreprise : l&apos;atelier vient avec sa machine et grave sur place un objet personnalisé pour chacun de vos invités.
+          Une animation qui fait vivre votre événement : pendant le cocktail ou la soirée, vos invités découvrent la gravure laser, choisissent leur prénom et regardent leur objet se faire sous leurs yeux, rien que pour eux. Mariage, anniversaire, baptême, séminaire : l&apos;atelier vient avec sa machine.
         </p>
         <div className="col-span-2 flex flex-wrap gap-3 self-start md:col-span-1 md:col-start-1 md:row-start-3">
           <Link href="/devis" className="btn btn-f">Demander un devis</Link>
