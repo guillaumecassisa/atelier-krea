@@ -62,7 +62,7 @@ export function ProductConfigurator({ product, rows }: Props) {
   function add() {
     if (typeof price === "string" || !price) return;
     addToQuote({ productId: product.id, name: product.name, quantity: qty, personalization: { text, line2, font, motif, logoName: logo?.name ?? null } });
-    setMsg(price.onQuote ? "Ajouté à votre demande de devis." : "Ajouté à votre devis.");
+    setMsg("Ajouté au panier.");
   }
 
   return (
@@ -190,13 +190,13 @@ export function ProductConfigurator({ product, rows }: Props) {
             )}
           </div>
           <div className="flex flex-wrap gap-3">
-            <button className="btn btn-f" type="submit">{typeof price === "object" && price?.onQuote ? "Demander un devis" : "Ajouter à mon devis"}</button>
-            <Link href="/devis?type=catalogue" className="btn">Voir mon devis</Link>
+            <button className="btn btn-f" type="submit">Ajouter au panier</button>
+            <Link href="/panier" className="btn">Voir mon panier</Link>
           </div>
           {msg && <p role="status" className="text-neon">{msg}</p>}
         </form>
       </div>
-      {/* Barre mobile : zoom sur la gravure, prix et ajout au devis */}
+      {/* Barre mobile : zoom sur la gravure, prix et ajout au panier */}
       {!galleryVisible && zoomImg?.zone && (
         <div className="fixed inset-x-0 bottom-0 z-30 border-t border-gris bg-noir/95 px-4 py-3 backdrop-blur md:hidden" style={{ paddingBottom: "max(12px, env(safe-area-inset-bottom))" }}>
           <div className="flex items-center gap-3">

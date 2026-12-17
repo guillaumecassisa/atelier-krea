@@ -6,6 +6,7 @@ const nextConfig: NextConfig = {
   // Une seule page pour la demande de devis et la réservation de date
   async redirects() {
     return [
+      { source: "/devis", has: [{ type: "query", key: "type", value: "catalogue" }], destination: "/panier", permanent: false },
       { source: "/reserver", destination: "/devis?type=prestation", permanent: true },
       { source: "/contact", destination: "/devis", permanent: true },
       { source: "/evenements", destination: "/gravure-en-direct", permanent: true },

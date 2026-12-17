@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import Link from "next/link";
+import { CartLink } from "@/components/cart-link";
 import "./globals.css";
 import { JsonLd, SITE_URL, organization } from "@/lib/seo/jsonld";
 import { CITIES } from "@/lib/seo/zone";
@@ -76,8 +77,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             </nav>
             <div className="ml-auto flex gap-2">
               <Link href="/espace-client" className="hidden min-h-10 items-center px-2 text-sm text-muted hover:text-white xl:inline-flex">Mon espace</Link>
-              <Link href="/devis?type=catalogue" className="btn hidden min-h-10 px-4 text-sm sm:inline-flex">Commander des objets</Link>
-              <Link href="/devis?type=prestation" className="btn btn-f min-h-10 px-4 text-sm">Réserver ma date</Link>
+              <CartLink className="btn min-h-10 px-4 text-sm" />
+              <Link href="/devis" className="btn btn-f min-h-10 px-4 text-sm">Réserver ma date</Link>
             </div>
           </div>
         </header>
