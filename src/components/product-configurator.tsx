@@ -6,16 +6,16 @@ import { formatEur, priceLine, PricingError, VAT_EXEMPT_MENTION } from "@/lib/pr
 import type { CatalogProduct, EngraveZone, ProductImage } from "@/lib/catalog-data";
 import { addToQuote } from "@/lib/quote-cart";
 import { MOTIFS, MotifSvg, type MotifId } from "@/lib/motifs";
-import { EngraveOverlay, FONTS, type FontId } from "@/components/engrave-preview";
+import { DEFAULT_DESIGN, EngraveOverlay, FONTS, type FontId } from "@/components/engrave-preview";
 
 
 type Props = { product: CatalogProduct; rows: { label: string; unitCents: number | null }[] };
 
 export function ProductConfigurator({ product, rows }: Props) {
-  const [text, setText] = useState("C & T");
-  const [line2, setLine2] = useState("15-06-2027");
-  const [font, setFont] = useState<FontId>("calligraphie");
-  const [motif, setMotif] = useState<MotifId>("maries");
+  const [text, setText] = useState<string>(DEFAULT_DESIGN.text);
+  const [line2, setLine2] = useState<string>(DEFAULT_DESIGN.line2);
+  const [font, setFont] = useState<FontId>(DEFAULT_DESIGN.font);
+  const [motif, setMotif] = useState<MotifId>(DEFAULT_DESIGN.motif);
   const [logo, setLogo] = useState<{ url: string; name: string } | null>(null);
   const [qty, setQty] = useState(product.minQuantity);
   const [slide, setSlide] = useState(0);
@@ -217,7 +217,7 @@ export function ProductConfigurator({ product, rows }: Props) {
 /** Vignette zoomée sur la zone de gravure (largeur et hauteur en px). */
 function MiniPreview({ img, zone, children, w = 132, h = 88 }: { img: ProductImage; zone: EngraveZone; children: React.ReactNode; w?: number; h?: number }) {
   const ratio = img.height / img.width;
-  const innerW = Math.min(w / (zone.w / 100), h / ((zone.h / 100) * ratio)) / 1.15;
+  const innerW = Math.min(w / (zone.w / 100), h / ((zone.h / 100) * ratio)) / 1.35;
   const innerH = innerW * ratio;
   const left = w / 2 - ((zone.x + zone.w / 2) / 100) * innerW;
   const top = h / 2 - ((zone.y + zone.h / 2) / 100) * innerH;

@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { catalog } from "@/lib/catalog-data";
 import { formatEur } from "@/lib/pricing";
+import { DEFAULT_DESIGN, EngraveOverlay } from "@/components/engrave-preview";
 
 export const metadata: Metadata = {
   title: "Catalogue d'objets personnalisés",
@@ -26,8 +27,11 @@ export default function Page() {
               return (
                 <li key={p.id}>
                   <Link href={`/catalogue/${p.slug}`} className="group block">
-                    <div className="overflow-hidden rounded-md" style={{ background: p.images[0].bg }}>
-                      <Image src={p.images[0].src} alt={p.images[0].alt} width={p.images[0].width} height={p.images[0].height} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="mx-auto aspect-[4/5] h-auto w-full object-contain p-6" />
+                    <div className="flex aspect-[4/5] items-center justify-center overflow-hidden rounded-md p-6" style={{ background: p.images[0].bg }}>
+                      <div className="relative h-full max-w-full" style={{ aspectRatio: `${p.images[0].width} / ${p.images[0].height}` }}>
+                        <Image src={p.images[0].src} alt={p.images[0].alt} width={p.images[0].width} height={p.images[0].height} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="block h-full w-full" />
+                        {p.images[0].zone && <EngraveOverlay zone={p.images[0].zone} design={DEFAULT_DESIGN} />}
+                      </div>
                     </div>
                     <h3 className="mt-4 text-[26px] group-hover:text-neon">{p.name}</h3>
                     <p className="mt-1 text-muted">Dès {formatEur(from)} la pièce{p.onSite ? ", aussi gravé sur place" : ""}</p>

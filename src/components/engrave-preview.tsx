@@ -11,6 +11,9 @@ export type FontId = (typeof FONTS)[number]["id"];
 
 export type EngraveDesign = { text: string; line2: string; font: string; motif: string; logoUrl?: string | null };
 
+/** Exemple affiché par défaut sur les produits. */
+export const DEFAULT_DESIGN = { text: "C & T", line2: "15-06-2027", font: "calligraphie", motif: "maries" } as const;
+
 /** Gravure superposée à la photo, positionnée sur la zone gravable (en % de l'image). */
 export function EngraveOverlay({ zone, design }: { zone: EngraveZone; design: EngraveDesign }) {
   const f = FONTS.find((x) => x.id === design.font) ?? FONTS[0];
@@ -18,31 +21,31 @@ export function EngraveOverlay({ zone, design }: { zone: EngraveZone; design: En
   const hasMark = !!logoUrl || (motif && motif !== "aucun");
   return (
     <div
-      className="pointer-events-none absolute flex flex-col items-center justify-center gap-[4%] text-center [container-type:inline-size]"
+      className="pointer-events-none absolute flex flex-col items-center justify-center gap-[4%] text-center [container-type:size]"
       style={{ left: `${zone.x}%`, top: `${zone.y}%`, width: `${zone.w}%`, height: `${zone.h}%`, transform: `rotate(${zone.rotate ?? 0}deg)`, color: zone.ink }}
       aria-hidden
     >
-      {!logoUrl && <MotifSvg id={motif} className={`${motifBox(motif).h > motifBox(motif).w ? "h-[54%]" : "h-[44%]"} max-w-[52%] opacity-90`} />}
+      {!logoUrl && <MotifSvg id={motif} className={`${motifBox(motif).h > motifBox(motif).w ? "h-[46%] max-w-[80%]" : "h-[40%] max-w-[52%]"} min-h-0 flex-shrink opacity-90`} />}
       {logoUrl && (
         // eslint-disable-next-line @next/next/no-img-element -- aperçu local du fichier choisi
         <img src={logoUrl} alt="" className="max-h-[62%] max-w-[90%] object-contain opacity-80 mix-blend-multiply [filter:grayscale(1)_sepia(1)_brightness(.35)_contrast(1.6)]" />
       )}
       {text && (
         <span
-          className="block max-w-full leading-none opacity-90 [text-shadow:0_1px_0_rgba(255,255,255,.15)]"
+          className="block max-w-full whitespace-nowrap leading-none opacity-90 [text-shadow:0_1px_0_rgba(255,255,255,.15)]"
           style={{
             fontFamily: f.css,
             fontWeight: f.upper ? 600 : 400,
             letterSpacing: f.upper ? ".06em" : undefined,
             textTransform: f.upper ? "uppercase" : undefined,
-            fontSize: `min(${(hasMark ? 26 : 36) * f.scale}cqw, ${(170 / Math.max(text.length, 4)) * f.scale}cqw)`,
+            fontSize: `min(${(hasMark ? 34 : 44) * f.scale}cqw, ${(140 / Math.max(text.length, 4)) * f.scale}cqw, ${(hasMark ? 26 : 48) * Math.min(f.scale, 1.1)}cqh)`,
           }}
         >
           {text}
         </span>
       )}
       {line2 && (
-        <span className="block font-serif leading-none opacity-80" style={{ fontSize: `min(12cqw, ${140 / Math.max(line2.length, 6)}cqw)`, letterSpacing: ".08em" }}>
+        <span className="block whitespace-nowrap font-serif leading-none opacity-80" style={{ fontSize: `min(16cqw, ${150 / Math.max(line2.length, 6)}cqw, ${hasMark ? 10 : 16}cqh)`, letterSpacing: ".08em" }}>
           {line2}
         </span>
       )}
