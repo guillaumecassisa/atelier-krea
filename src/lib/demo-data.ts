@@ -11,7 +11,7 @@ export const demoOnSite: OnSiteService[] = [
     id: "gravure-live",
     name: "Gravure en direct",
     // Calé sur le marché PACA (déc. 2026) : forfait par événement, heure supplémentaire et déplacement
-    forfaitCents: 74000,
+    forfaitCents: 25000,
     includedHours: 3,
     extraHourCents: 10000,
     minGuests: 1,
