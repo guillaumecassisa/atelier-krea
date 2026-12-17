@@ -8,7 +8,8 @@ const nextConfig: NextConfig = {
     return [
       { source: "/reserver", destination: "/devis?type=prestation", permanent: true },
       { source: "/contact", destination: "/devis", permanent: true },
-      { source: "/evenements", destination: "/mariages", permanent: true },
+      { source: "/evenements", destination: "/gravure-en-direct", permanent: true },
+      { source: "/mariages", destination: "/gravure-en-direct", permanent: true },
       { source: "/realisations", destination: "/", permanent: true },
     ];
   },

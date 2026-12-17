@@ -38,7 +38,6 @@ export const metadata: Metadata = {
 
 const NAV = [
   ["/gravure-en-direct", "Gravure en direct"],
-  ["/mariages", "Mariages et événements"],
   ["/catalogue", "Catalogue"],
   ["/devis", "Demande de devis"],
 ] as const;

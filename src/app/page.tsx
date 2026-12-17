@@ -15,7 +15,7 @@ const STEPS = [
 const FAQ = [
   ["De quoi avez-vous besoin sur place ?", "Un emplacement abrité, une table et une prise électrique. On confirme les détails avec vous et le lieu avant l'événement."],
   ["Combien de temps prend une gravure ?", "Cela dépend de l'objet et du motif. La durée de présence est calculée avec vous selon le nombre d'invités."],
-  ["Quand ma date est-elle confirmée ?", "Après acceptation du devis et des conditions, puis encaissement de l'acompte. Avant cela, elle est seulement pré-réservée pendant le paiement."],
+  ["Quand ma date est-elle confirmée ?", "Après acceptation du devis et des conditions, puis encaissement de l'acompte."],
   ["Peut-on commander des objets à l'avance ?", "Oui. Panneau de bienvenue, plan de table, marque-places et cadeaux se commandent dans le catalogue et sont remis avant le jour J."],
 ];
 
@@ -81,7 +81,7 @@ export default function Home() {
           <p className="mt-8 max-w-[60ch] font-serif text-[clamp(26px,3.2vw,40px)] leading-[1.3] text-white/90">
             {OCCASIONS.map((o, i) => (
               <span key={o}>
-                <Link href="/mariages" className="hover:text-neon">{o}</Link>
+                <Link href="/gravure-en-direct" className="hover:text-neon">{o}</Link>
                 {i < OCCASIONS.length - 1 && <span className="text-gris">, </span>}
               </span>
             ))}

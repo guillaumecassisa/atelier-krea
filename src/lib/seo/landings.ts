@@ -20,29 +20,6 @@ export type Landing = {
 
 export const LANDINGS: Landing[] = [
   {
-    slug: "mariages",
-    title: "Mariages et événements : cadeaux invités gravés et gravure en direct",
-    description: "Mariage, baptême, anniversaire, séminaire : objets gravés au prénom de vos invités, à commander dès 1 pièce ou gravés en direct pendant votre événement en Provence.",
-    h1: "Mariages et événements",
-    intro: "Mariage, fiançailles, baptême, anniversaire, séminaire ou soirée d'entreprise : chaque invité repart avec un objet utile, gravé à son prénom et au design de votre événement. Vous pouvez les commander à l'avance, ou faire venir l'atelier pour les graver en direct sous les yeux de vos invités.",
-    sections: [
-      { h2: "Un cadeau d'invité original et utile", text: "Un porte-clés ou un décapsuleur sert tous les jours : votre date et vos prénoms restent sous les yeux de vos proches bien après la fête. Vous choisissez le motif, l'écriture et les informations gravées ; chaque invité y ajoute son prénom." },
-      { h2: "Commandés à l'avance ou gravés le jour J", text: "Commandez dès une pièce dans le catalogue, avec un aperçu de la gravure sur la photo du produit. Ou réservez la gravure en direct : l'atelier s'installe sur une table, chaque invité donne son prénom et repart avec son objet, gravé devant lui." },
-      { h2: "Un design assorti à votre événement", text: "Initiales, alliances, montagne, cœur, logo ou dessin fourni par vos soins : le design est choisi par les organisateurs et validé avant la gravure." },
-      { h2: "Pour les entreprises", text: "Séminaires, soirées de fin d'année, lancements, salons : le logo de l'entreprise sur un objet utile, et une animation qui rassemble les participants autour de la machine." },
-      { h2: "Pour les fêtes de famille", text: "Baptêmes, anniversaires, fiançailles, anniversaires de mariage : un prénom, une date et un motif suffisent pour faire d'un objet simple un souvenir que l'on garde." },
-    ],
-    products: ["porte-cles-bois", "porte-cles-bois-languette", "decapsuleur-cuir"],
-    onSite: true,
-    faq: [
-      { q: "Combien de cadeaux d'invités faut-il prévoir ?", a: "En général un par invité adulte, ou un par couple. Les prix baissent par paliers à partir de 10 et de 30 pièces ; au-delà de 50, nous établissons un devis." },
-      { q: "Peut-on voir le rendu avant de commander ?", a: "Oui : la fiche de chaque produit affiche la gravure en direct sur la photo quand vous tapez un prénom. Le rendu définitif vous est envoyé pour validation avant la gravure." },
-      { q: "Quels types d'événements couvrez-vous ?", a: "Mariages, fiançailles, baptêmes, naissances, anniversaires, enterrements de vie de jeune fille, séminaires, soirées et cadeaux d'entreprise." },
-      { q: "La gravure en direct remplace-t-elle les cadeaux commandés ?", a: "Elle peut les remplacer, ou les compléter : par exemple des marque-places commandés à l'avance et des porte-clés gravés en direct pendant le cocktail." },
-    ],
-    related: ["cadeau-invite-bapteme", "cadeau-invite-anniversaire", "porte-cle-personnalise"],
-  },
-  {
     slug: "cadeau-invite-bapteme",
     title: "Cadeau invité baptême personnalisé, gravé au prénom",
     description: "Cadeaux d'invités pour baptême gravés au prénom de l'enfant et à la date : porte-clés en bois et en cuir, dès 1 pièce, aperçu de la gravure en ligne.",
@@ -58,7 +35,7 @@ export const LANDINGS: Landing[] = [
       { q: "Que graver sur un cadeau de baptême ?", a: "Le plus souvent le prénom de l'enfant et la date, avec un motif discret ; vous pouvez aussi graver le prénom de chaque invité." },
       { q: "Quel délai prévoir ?", a: "Comptez environ dix jours de fabrication pour une commande à l'avance, à confirmer selon les quantités." },
     ],
-    related: ["mariages", "cadeau-invite-anniversaire", "porte-cle-personnalise"],
+    related: ["cadeau-invite-anniversaire", "porte-cle-personnalise"],
   },
   {
     slug: "cadeau-invite-anniversaire",
@@ -75,7 +52,7 @@ export const LANDINGS: Landing[] = [
     faq: [
       { q: "Peut-on mélanger plusieurs objets ?", a: "Oui, chaque produit se commande séparément ; les paliers de prix s'appliquent produit par produit." },
     ],
-    related: ["mariages", "decapsuleur-personnalise", "cadeau-invite-bapteme"],
+    related: ["decapsuleur-personnalise", "cadeau-invite-bapteme"],
   },
   {
     slug: "animation-seminaire-entreprise",
@@ -94,7 +71,7 @@ export const LANDINGS: Landing[] = [
       { q: "Combien de participants pouvez-vous graver ?", a: "Cela dépend de l'objet et du motif. La durée de présence est ajustée au nombre de participants lors du devis." },
       { q: "Peut-on commander les objets sans l'animation ?", a: "Oui : tous les objets gravables sur place sont aussi vendus au catalogue, livrés avant votre événement." },
     ],
-    related: ["mariages", "decapsuleur-personnalise", "porte-cle-personnalise"],
+    related: ["decapsuleur-personnalise", "porte-cle-personnalise"],
   },
   {
     slug: "porte-cle-personnalise",
@@ -112,7 +89,7 @@ export const LANDINGS: Landing[] = [
       { q: "Peut-on commander un seul porte-clés ?", a: "Oui, tous les modèles se commandent à partir d'une pièce." },
       { q: "Que peut-on graver ?", a: "Un prénom, un texte court, une date, un motif proposé ou votre propre logo ou dessin." },
     ],
-    related: ["decapsuleur-personnalise", "mariages", "cadeau-invite-bapteme"],
+    related: ["decapsuleur-personnalise", "cadeau-invite-bapteme"],
   },
   {
     slug: "decapsuleur-personnalise",
